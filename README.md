@@ -1,4 +1,6 @@
 # latex-translate
+- Initial Version attempted
+- Currently processing each individual entity(tags)
 
 ## To run
 `python3 run.py <input.tex>`
