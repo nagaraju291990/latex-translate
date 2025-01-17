@@ -1,0 +1,320 @@
+\usepackage[T1]{fontenc}
+\usepackage{fontspec}
+\newfontfamily\dev[Script=Devanagari]{Lohit-Devanagari}
+% This must be in the first 5 lines to tell arXiv to use pdfLaTeX, which is strongly recommended.
+
+%\pdfoutput=1
+
+% In particular, the hyperref package requires pdfLaTeX in order to break URLs across lines.
+
+
+
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+
+
+% Remove the "review" option to generate the final version.
+
+\usepackage[review]{acl}
+\usepackage{booktabs}
+% Standard package includes
+
+\usepackage{times}
+\usepackage{tablefootnote}
+\hyphenpenalty\dev{यह एक टेस्ट है।=1050}%increase value to decrease hyphenated words
+
+\usepackage{latexsym}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+
+
+
+\usepackage{multirow}
+
+\usepackage{gb4e}
+\noautomath
+\usepackage{leipzig}
+\makeglossaries
+\usepackage{linguex}
+\usepackage{tabularx}
+\usepackage{babel}
+\usepackage[T1]{fontenc}
+% For Vietnamese characters
+
+% \usepackage[T5]{fontenc}
+
+% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
+
+
+% This assumes your files are encoded as UTF8
+
+\usepackage[utf8]{inputenc}
+\setlength\titlebox{5cm}
+% This is not strictly necessary, and may be commented out,
+
+% but it will improve the layout of the manuscript,
+
+% and will typically save some space.
+
+\usepackage{microtype}
+
+% This is also not strictly necessary, and may be commented out.
+
+% However, it will improve the aesthetics of text in
+
+% the typewriter font.
+
+\usepackage{inconsolata}
+
+% If the title and author information does not fit in the area allocated, uncomment the following
+
+%
+
+%\setlength\titlebox{<dim>}
+
+%
+
+% and set <dim> to something 5cm or larger.
+
+
+\title{\dev{यह एक टेस्ट है।A Transformer-Based Sandhi}}
+
+% Author information can be set in various styles:
+
+% For several authors from the same institution:
+
+% \author{Author 1 \and ... \and Author n \\
+
+%         Address line \\ ... \\ Address line}
+
+% if the names do not fit well on one line use
+
+%         Author 1 \\ {\bf Author 2} \\ ... \\ {\bf Author n} \\
+
+% For authors from different institutions:
+
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+
+%         \And  ... \And
+
+%         Author n \\ Address line \\ ... \\ Address line}
+
+% To start a separate ``row'' of authors use \AND, as in
+
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+
+%         \AND
+
+%         Author 2 \\ Address line \\ ... \\ Address line \And
+
+%         Author 3 \\ Address line \\ ... \\ Address line}
+
+
+\author\dev{यह एक टेस्ट है।{First Author}\\
+\dev{यह एक टेस्ट है।Affiliation / Address}\\
+\dev{यह एक टेस्ट है।Affiliation / Address}\\
+\dev{यह एक टेस्ट है।Affiliation / Address}\\
+\texttt{\dev{यह एक टेस्ट है।email@domain}}\\\And
+\dev{यह एक टेस्ट है।Second Author}\\
+\dev{यह एक टेस्ट है।Affiliation / Address}\\
+\dev{यह एक टेस्ट है।Affiliation / Address}\\
+\dev{यह एक टेस्ट है।Affiliation / Address}\\
+\texttt{\dev{यह एक टेस्ट है।email@domain}}\\\dev{यह एक टेस्ट है।}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+% Why Sandhi Split?
+
+% External Sandhi, esp. composite wordforms with different linguistic roles.
+
+\dev{यह एक टेस्ट है।The process of} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Morphological analysis is} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।This paper mainly} \dev{यह एक टेस्ट है।.}
+\dev{यह एक टेस्ट है।In this paper,} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।In our experiments,} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Word embeddings provide} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।We find that} \dev{यह एक टेस्ट है।.}
+\end{abstract}
+
+\section{\dev{यह एक टेस्ट है।Introduction}}
+\dev{यह एक टेस्ट है।Sandhi, in linguistics,} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।It involves the} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Sandhi, as derived} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।It refers to} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।These transformations are} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।These phenomena can} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Sandhi can be} \dev{यह एक टेस्ट है।.}
+\dev{यह एक टेस्ट है।Internal sandhi refers} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।In our study} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।The composite words} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।The detailed explanation}\ref{\dev{यह एक टेस्ट है।Types of Sandhi}}\dev{यह एक टेस्ट है।.}\\
+
+
+\dev{यह एक टेस्ट है।This explicit study} \dev{यह एक टेस्ट है।.}% as explained in section \ref{Need for Sandhi Splitting}. 
+
+\dev{यह एक टेस्ट है।Composite words are} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Along with morphological} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।They also may} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।These linguistic aspects} \dev{यह एक टेस्ट है।.}
+
+
+% <Improvement>
+
+% One/two- What kind of Sandhi we deal with?
+
+%  -- Composite words: Compounds and non-compounds
+
+%  -- Composite words which are non-compounds
+
+% Why do we need to split? Linguistic roles
+
+% NLP downstream tasks
+
+
+
+\section{\dev{यह एक टेस्ट है।Sandhi in Telugu}}
+\dev{यह एक टेस्ट है।Telugu is an}\cite{\dev{यह एक टेस्ट है।krishnamurti1985grammar}}\dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।These morphemes can} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Telugu nouns can} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Telugu verbs are} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।In Telugu, there} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।We refer to} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।These split words} \dev{यह एक टेस्ट है।.}\\
+
+\dev{यह एक टेस्ट है।The rest of}\ref{\dev{यह एक टेस्ट है।Related Work}}\dev{यह एक टेस्ट है।discusses the review} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Sections}\ref{\dev{यह एक टेस्ट है।Sandhi Splitting}}\dev{यह एक टेस्ट है।and}\ref{\dev{यह एक टेस्ट है।Types of Sandhi}}\dev{यह एक टेस्ट है।explain the sandhi} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Section}\ref{\dev{यह एक टेस्ट है।Rules for Sandhi}}\dev{यह एक टेस्ट है।explains the rules} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Section}\ref{\dev{यह एक टेस्ट है।Implementation}}\dev{यह एक टेस्ट है।discusses an overview}\ref{\dev{यह एक टेस्ट है।Conclusion and Future}}\dev{यह एक टेस्ट है।with conclusion and} \dev{यह एक टेस्ट है।.}
+
+
+\section{\dev{यह एक टेस्ट है।Related Work}}\label{\dev{यह एक टेस्ट है।Related Work}}
+\dev{यह एक टेस्ट है।Few research has} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।However, most of} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Our study, on} \dev{यह एक टेस्ट है।.}\\%This process is essential to enable further downstream analysis.
+
+
+\dev{यह एक टेस्ट है।A rule-based sandhi}\cite{\dev{यह एक टेस्ट है।Rao2012}}\dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।There are about}\%. When it comes to the new word which is not part of the rule is not splitted in this approach.
+
+\dev{यह एक टेस्ट है।In the paper}\cite{\dev{यह एक टेस्ट है।kuncham2015statistical}}\dev{यह एक टेस्ट है।the authors have} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।The testing results}\% for Telugu and 90.50\% for Malayalam, demonstrating the effectiveness of the approach. This methodology comprises two main components: segmentation and word generation, both of which utilize Conditional Random Fields (CRFs) as a key tool. \cite{devadath2014sandhi} in their work, they devised a hybrid method that leverages the phonological changes occurring when words are joined together in the context of external sandhi. This approach combines the statistical identification of split points with the application of predefined character-level linguistic rules. As a result, their system currently achieves an accuracy rate of 91.1\%. In the study by \cite{devadath2016significance} authors have addressed the issues related to Telugu treebanking, in the context of external sandhi. Explained the challenges posed by external sandhi in the syntactic annotation of Telugu sentences. Their experiment using the statistical parser to empirically validate the improvements made to the treebank stating that even the separation of a single type of external sandhi significantly enhances overall parsing accuracy. 
+
+% These works are more similar to our study as the method of implementation of sandhi splitting is on composite words, though there is no explicit explanation of sandhi splitting externally and internally has been made.  \\
+
+
+
+\dev{यह एक टेस्ट है।The study by}\cite{\dev{यह एक टेस्ट है।vempaty2011automatic}}\dev{यह एक टेस्ट है।introduced a method} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।It is built} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।In a study}\cite{\dev{यह एक टेस्ट है।Nair2011DevelopmentOA}}\dev{यह एक टेस्ट है।, they designed} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।In the paper}\cite{\dev{यह एक टेस्ट है।shree2016novel}}\dev{यह एक टेस्ट है।they have adopted} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।In the work}\cite{\dev{यह एक टेस्ट है।gupta2009implementation}}\dev{यह एक टेस्ट है।authors conducted Sandhi-Vichchhed} \dev{यह एक टेस्ट है।.}
+
+%Tokenization is converting a text into a sequence of tokens (words, punctuation marks, etc.) and identifying sentence boundaries. A token may consist of any words, punctuation marks, symbols, numbers, acronyms, abbreviated characters with periods (e.g. Prof., Dr., Mr., etc.), etc. \\
+
+\section{\dev{यह एक टेस्ट है।Sandhi Splitting}}\label{\dev{यह एक टेस्ट है।Sandhi Splitting}}
+\dev{यह एक टेस्ट है।Sandhi splitting is}\footnote{\dev{यह एक टेस्ट है।the first wordform}}\dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।The task of} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।So, these tokens} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Sandhi splitting must} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Tokenization serves as} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।This sequential approach} \dev{यह एक टेस्ट है।.}
+
+\section{\dev{यह एक टेस्ट है।Types of Sandhi}}\label{\dev{यह एक टेस्ट है।Types of Sandhi}}
+\dev{यह एक टेस्ट है।Sandhi in Telugu} \dev{यह एक टेस्ट है।.}
+\dev{यह एक टेस्ट है।Detailed explanations of}
+\subsection{\dev{यह एक टेस्ट है।Internal Sandhi}}\label{\dev{यह एक टेस्ट है।sec:Internal Sandhi}}
+\dev{यह एक टेस्ट है।Internal Sandhi, also}\textit{\dev{यह एक टेस्ट है।antar}}\dev{यह एक टेस्ट है।sandhi, refers to} \dev{यह एक टेस्ट है।.}
+\subsubsection{\dev{यह एक टेस्ट है।Inflections:}}\dev{यह एक टेस्ट है।Inflected words are} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Table}\ref{\dev{यह एक टेस्ट है।table:1}}\dev{यह एक टेस्ट है।explains the inflectional} \dev{यह एक टेस्ट है।.}
+
+
+
+\section{\dev{यह एक टेस्ट है।Need for Sandhi}}\label{\dev{यह एक टेस्ट है।Need for Sandhi}}
+\dev{यह एक टेस्ट है।This explicit focus}
+
+\begin{enumerate}
+\item\textbf{\dev{यह एक टेस्ट है।Morphological Distinctions:}}\dev{यह एक टेस्ट है।Composite words often} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।These morphological differences} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।The language maintains} \dev{यह एक टेस्ट है।.}
+% \textbf{Examples:} \\
+
+%     \textit{iMtiki} + \textit{oVccAdu} = \textit{IMtikoVccAdu}  \\
+
+% home + come-PST.SG.3.M  
+
+
+\item\textbf{\dev{यह एक टेस्ट है।Syntactic Variations:}}\dev{यह एक टेस्ट है।In composite words,} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।These relationships help} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Splitting these word} \dev{यह एक टेस्ट है।.}
+%     \textbf{Examples:} \\
+
+%     \textit{vaccAnu} + \textit{annAdu} = \textit{vaccAnannAdu}  \\
+
+%     \textit{awanu} + \textit{oVccAdu} + \textit{emo} = \textit{awanoVccAdemo}    \\
+
+% `he + come-PST.SG.3.M + emo-ADV\\
+
+% come-PST.SG.3 + say-PST.SG.3.M  
+
+\item\textbf{\dev{यह एक टेस्ट है।Semantic Clarity:}}\dev{यह एक टेस्ट है।Composite words may} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Splitting them into} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Combining multiple roots} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Sandhi rules help} \dev{यह एक टेस्ट है।.}
+\end{enumerate}
+
+\section{\dev{यह एक टेस्ट है।Rules for Sandhi}}\label{\dev{यह एक टेस्ट है।Rules for Sandhi}}
+\dev{यह एक टेस्ट है।Sandhi rules allow} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।These rules for} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Major categories in} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Minor categories in} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।We identified four} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।The contexts are:}\\
+
+
+\dev{यह एक टेस्ट है।In the first} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।The model is} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Since it is}\ref{\dev{यह एक टेस्ट है।table:7}}\dev{यह एक टेस्ट है।.}\\
+
+\dev{यह एक टेस्ट है।In the second}\cite{\dev{यह एक टेस्ट है।bojanowski-etal-2017-enriching}}\dev{यह एक टेस्ट है।Telugu word embeddings} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।We have trained}\ref{\dev{यह एक टेस्ट है।table:7}}\dev{यह एक टेस्ट है।.}\\
+
+\dev{यह एक टेस्ट है।In the third}\cite{\dev{यह एक टेस्ट है।heinzerling-strube-2018-bpemb}}\dev{यह एक टेस्ट है।Telugu subword embeddings} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।In this case,} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।The subword embeddings} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।We have trained}\ref{\dev{यह एक टेस्ट है।table:7}}\dev{यह एक टेस्ट है।.}
+
+\begin{table}\dev{यह एक टेस्ट है।[h!]}
+\centering
+\setlength{\tabcolsep}\dev{यह एक टेस्ट है।{1em}}
+\begin{tabular}\dev{यह एक टेस्ट है।{|l|l|}}
+\hline
+\textbf{\dev{यह एक टेस्ट है।Parameter}}\dev{यह एक टेस्ट है।&}\textbf{\dev{यह एक टेस्ट है।Value}}\\
+\hline
+\dev{यह एक टेस्ट है।Subword Embedding Size}\\
+\dev{यह एक टेस्ट है।Encoder Layers &}\\
+\dev{यह एक टेस्ट है।Decoder Layers &}\\
+\dev{यह एक टेस्ट है।Heads & 8}\\
+\dev{यह एक टेस्ट है।Input Sequence Length}\\
+\dev{यह एक टेस्ट है।Output Sequence Length}\\
+\dev{यह एक टेस्ट है।Nodes in Feed}\\
+\dev{यह एक टेस्ट है।Dropout Rate &}\\
+\dev{यह एक टेस्ट है।Attention Dropout Rate}\\
+\dev{यह एक टेस्ट है।Batch Size &}\\
+\dev{यह एक टेस्ट है।Optimizer & Adam}\\
+\hline
+\end{tabular}
+\caption{\dev{यह एक टेस्ट है।Configuration of Transformer}}
+\label{\dev{यह एक टेस्ट है।table:8}}
+\end{table}
+
+
+%Refer Results in table \ref{table:8}
+
+%\subsection{Results:} \la
+
+
+
+\section{\dev{यह एक टेस्ट है।Conclusion and Future}}\label{\dev{यह एक टेस्ट है।Conclusion and Future}}
+\dev{यह एक टेस्ट है।Telugu being an} \dev{यह एक टेस्ट है।.}
+\dev{यह एक टेस्ट है।From the results,} \dev{यह एक टेस्ट है।.} \dev{यह एक टेस्ट है।Future experiments can} \dev{यह एक टेस्ट है।.}
+
+
+% \section*{Acknowledgements}
+
+
+% This document has been adapted
+
+% by Steven Bethard, Ryan Cotterell and Rui Yan
+
+% from the instructions for earlier ACL and NAACL proceedings, including those for 
+
+% ACL 2019 by Douwe Kiela and Ivan Vuli\'{c},
+
+% NAACL 2019 by Stephanie Lukin and Alla Roskovskaya, 
+
+% ACL 2018 by Shay Cohen, Kevin Gimpel, and Wei Lu, 
+
+% NAACL 2018 by Margaret Mitchell and Stephanie Lukin,
+
+% Bib\TeX{} suggestions for (NA)ACL 2017/2018 from Jason Eisner,
+
+% ACL 2017 by Dan Gildea and Min-Yen Kan, 
+
+% NAACL 2017 by Margaret Mitchell, 
+
+% ACL 2012 by Maggie Li and Michael White, 
+
+% ACL 2010 by Jing-Shin Chang and Philipp Koehn, 
+
+% ACL 2008 by Johanna D. Moore, Simone Teufel, James Allan, and Sadaoki Furui, 
+
+% ACL 2005 by Hwee Tou Ng and Kemal Oflazer, 
+
+% ACL 2002 by Eugene Charniak and Dekang Lin, 
+
+% and earlier ACL and EACL formats written by several people, including
+
+% John Chen, Henry S. Thompson and Donald Walker.
+
+% Additional elements were taken from the formatting instructions of the \emph{International Joint Conference on Artificial Intelligence} and the \emph{Conference on Computer Vision and Pattern Recognition}.
+
+
+% Entries for the entire Anthology, followed by custom entries
+
+\bibliography{\dev{यह एक टेस्ट है।anthology,custom}}
+
+% \appendix
+
+
+% \section{Example Appendix}
+
+% \label{sec:appendix}
+
+
+% This is an appendix.
+
+
+\end{document}

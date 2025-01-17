@@ -1,5 +1,5 @@
 % This must be in the first 5 lines to tell arXiv to use pdfLaTeX, which is strongly recommended.
-\pdfoutput=1
+%\pdfoutput=1
 % In particular, the hyperref package requires pdfLaTeX in order to break URLs across lines.
 
 
@@ -53,7 +53,7 @@
 %
 % and set <dim> to something 5cm or larger.
 
-\title{तेलुगु के लिए एक ट्रांसफार्मर आधारित संधी स्प्लिटर}
+\title{\dev तेलुगु के लिए एक ट्रांसफार्मर आधारित संधी स्प्लिटर}
 
 % Author information can be set in various styles:
 % For several authors from the same institution:
@@ -75,12 +75,12 @@
   Affiliation / Address line 1 \\
   Affiliation / Address line 2 \\
   Affiliation / Address line 3 \\
-  \texttt{ईमेल@domain} \\\And
+  \texttt{\dev ईमेल@domain} \\\And
   Second Author \\
   Affiliation / Address line 1 \\
   Affiliation / Address line 2 \\
   Affiliation / Address line 3 \\
-  \texttt{ईमेल@domain} \\}
+  \texttt{\dev ईमेल@domain} \\}
 
 \begin{document}
 \maketitle
@@ -91,12 +91,12 @@ The process of sandhi splitting constitutes a primary and essential step for any
 In this paper, we are considering Sandhi splitting in a sentence as a Seq2Seq task. In our experiments, we have used a transformer model along with pre-trained Telugu word embeddings. Word embeddings provide the machine learning model with a better understanding of the word features in the language. We find that the model trained with word embeddings outperforms the one that is not trained with any word embeddings.
 \end{abstract}
 
-\section{परिचय}
+\section{\dev परिचय}
 Sandhi, in linguistics, is a process in which two or more morphemes or word forms unite to form a complex word. It involves the alteration of sounds at word boundaries when two words are combined to form a new word. Sandhi, as derived from Sanskrit, means `join together'. It refers to the natural phonetic transformations that occur when two or more words are juxtaposed. These transformations are often guided by a particular language's phonological rules. These phenomena can include merging phonemes (units of sound), omitting phonemes, and adding phonemes to facilitate smooth word transitions. Sandhi can be understood in two ways.
-Internal sandhi refers to different types of sound changes that occur within words (internally) in the word-formation processes, such as inflection and derivation, whereas external sandhi refers to sound changes that happen between two or more fully-formed word boundaries (externally). In our study compound words are considered as single tokens and can not be split because as they derive new lexical sense on combining. The composite words which are non-compound words in External sandhi do not derive new meanings on combining, these word forms are considered as two different tokens and we consider these to be the split points in our model.  The detailed explanation of types of sandhi is explained in section \ref{संधि के प्रकार}. \\
+Internal sandhi refers to different types of sound changes that occur within words (internally) in the word-formation processes, such as inflection and derivation, whereas external sandhi refers to sound changes that happen between two or more fully-formed word boundaries (externally). In our study compound words are considered as single tokens and can not be split because as they derive new lexical sense on combining. The composite words which are non-compound words in External sandhi do not derive new meanings on combining, these word forms are considered as two different tokens and we consider these to be the split points in our model.  The detailed explanation of types of sandhi is explained in section \ref{\dev संधि के प्रकार}. \\
 
 
-This explicit study on splitting composite words is essential as it necessitates a deep understanding of morphological distinctions, syntactic variations, and semantic clarity. % as explained in section \ref{संधी विभाजन की जरूरत}. 
+This explicit study on splitting composite words is essential as it necessitates a deep understanding of morphological distinctions, syntactic variations, and semantic clarity. % as explained in section \ref{\dev संधी विभाजन की जरूरत}. 
 % as explained in section \ref{Need for Sandhi Splitting}. 
 Composite words are usually formed with multiple word forms with different roots including suffixes and their grammatical features.  Along with morphological distinctions they exhibit various syntactic relationships that affect overall sentence structure and meaning. They also may carry multiple lexical senses, and splitting them into constituent parts clarifies their individual contributions to the overall context. These linguistic aspects are interconnected and essential for understanding the complexity of language. 
 
@@ -109,198 +109,198 @@ Composite words are usually formed with multiple word forms with different roots
 % NLP downstream tasks
 
 
-\section{तेलुगु में संधी}
-Telugu is an agglutinative language as it forms words by attaching various morphemes (meaningful word units) as suffixes to a root or base word \cite{कृष्णमूर्ति1985grammar}.  These morphemes can convey grammatical information such as gender, number, person, case markers, tense, aspect, mood, and more. Telugu nouns can be highly inflected to indicate case and number. Telugu verbs are also richly inflected, with extensive conjugation patterns for tense, aspect, mood, gender, person, and number. In Telugu, there are contexts where two/more grammatically formed word forms can be joined together. We refer to them as composite words or non-compounds as they must be split before processing them. These split words are considered tokens. \\
+\section{\dev तेलुगु में संधी}
+Telugu is an agglutinative language as it forms words by attaching various morphemes (meaningful word units) as suffixes to a root or base word \cite{\dev कृष्णमूर्ति1985grammar}.  These morphemes can convey grammatical information such as gender, number, person, case markers, tense, aspect, mood, and more. Telugu nouns can be highly inflected to indicate case and number. Telugu verbs are also richly inflected, with extensive conjugation patterns for tense, aspect, mood, gender, person, and number. In Telugu, there are contexts where two/more grammatically formed word forms can be joined together. We refer to them as composite words or non-compounds as they must be split before processing them. These split words are considered tokens. \\
 
-The rest of the paper is organized as follows: Section \ref{सम्बंधित कार्य} discusses the review and comparison of existing approaches. Sections \ref{संधी विभाजन} and  \ref{संधि के प्रकार} explain the sandhi splitting and types of sandhi. Section \ref{Rules for संधी विभाजन} explains the rules for sandhi splitting. Section \ref{क्रियान्वयन} discusses an overview of the experiment and evaluation of approaches ending with section \ref{निष्कर्ष और भविष्य का कार्य:} with conclusion and future work. 
+The rest of the paper is organized as follows: Section \ref{\dev सम्बंधित कार्य} discusses the review and comparison of existing approaches. Sections \ref{\dev संधी विभाजन} and  \ref{\dev संधि के प्रकार} explain the sandhi splitting and types of sandhi. Section \ref{Rules for \dev संधी विभाजन} explains the rules for sandhi splitting. Section \ref{\dev क्रियान्वयन} discusses an overview of the experiment and evaluation of approaches ending with section \ref{\dev निष्कर्ष और भविष्य का कार्य:} with conclusion and future work. 
 
 
-\section{सम्बंधित कार्य} \label{सम्बंधित कार्य}
+\section{\dev सम्बंधित कार्य} \label{\dev सम्बंधित कार्य}
 Few research has been carried out on sandhi splitting in Telugu and other Indian languages. However, most of this research has centered on internal sandhi phenomena. Our study, on the other hand, addresses the splitting of external sandhi words in cases where two or more fully formed composite words are combined. \\ %This process is essential to enable further downstream analysis.
 %This process is essential to enable further downstream analysis.
 
-A rule-based sandhi splitter is built as part of morphological analyser and spell checker tool for Telugu \cite{rao2012}. There are about 250 split rules are hand-crafted and the accuracy is about 95\%. When it comes to the new word which is not part of the rule is not splitted in this approach.
+A rule-based sandhi splitter is built as part of morphological analyser and spell checker tool for Telugu \cite{\dev rao2012}. There are about 250 split rules are hand-crafted and the accuracy is about 95\%. When it comes to the new word which is not part of the rule is not splitted in this approach.
 %. When it comes to the new word which is not part of the rule is not splitted in this approach.
-In the paper \cite{kuncham2015सांख्यिकीय} the authors have employed a statistical method to perform Sandhi splitting in the Telugu and Malayalam languages. The testing results indicate an accuracy of 89.07\% for Telugu and 90.50\% for Malayalam, demonstrating the effectiveness of the approach. This methodology comprises two main components: segmentation and word generation, both of which utilize Conditional Random Fields (CRFs) as a key tool. \cite{देवदत्त2014sandhi} in their work, they devised a hybrid method that leverages the phonological changes occurring when words are joined together in the context of external sandhi. This approach combines the statistical identification of split points with the application of predefined character-level linguistic rules. As a result, their system currently achieves an accuracy rate of 91.1\%. In the study by \cite{devadath2016महत्वपूर्ण} authors have addressed the issues related to Telugu treebanking, in the context of external sandhi. Explained the challenges posed by external sandhi in the syntactic annotation of Telugu sentences. Their experiment using the statistical parser to empirically validate the improvements made to the treebank stating that even the separation of a single type of external sandhi significantly enhances overall parsing accuracy. 
+In the paper \cite{\dev kuncham2015सांख्यिकीय} the authors have employed a statistical method to perform Sandhi splitting in the Telugu and Malayalam languages. The testing results indicate an accuracy of 89.07\% for Telugu and 90.50\% for Malayalam, demonstrating the effectiveness of the approach. This methodology comprises two main components: segmentation and word generation, both of which utilize Conditional Random Fields (CRFs) as a key tool. \cite{\dev देवदत्त2014sandhi} in their work, they devised a hybrid method that leverages the phonological changes occurring when words are joined together in the context of external sandhi. This approach combines the statistical identification of split points with the application of predefined character-level linguistic rules. As a result, their system currently achieves an accuracy rate of 91.1\%. In the study by \cite{\dev devadath2016महत्वपूर्ण} authors have addressed the issues related to Telugu treebanking, in the context of external sandhi. Explained the challenges posed by external sandhi in the syntactic annotation of Telugu sentences. Their experiment using the statistical parser to empirically validate the improvements made to the treebank stating that even the separation of a single type of external sandhi significantly enhances overall parsing accuracy. 
 % for Telugu and 90.50\% for Malayalam, demonstrating the effectiveness of the approach. This methodology comprises two main components: segmentation and word generation, both of which utilize Conditional Random Fields (CRFs) as a key tool. \cite{devadath2014sandhi} in their work, they devised a hybrid method that leverages the phonological changes occurring when words are joined together in the context of external sandhi. This approach combines the statistical identification of split points with the application of predefined character-level linguistic rules. As a result, their system currently achieves an accuracy rate of 91.1\%. In the study by \cite{devadath2016significance} authors have addressed the issues related to Telugu treebanking, in the context of external sandhi. Explained the challenges posed by external sandhi in the syntactic annotation of Telugu sentences. Their experiment using the statistical parser to empirically validate the improvements made to the treebank stating that even the separation of a single type of external sandhi significantly enhances overall parsing accuracy. 
 % These works are more similar to our study as the method of implementation of sandhi splitting is on composite words, though there is no explicit explanation of sandhi splitting externally and internally has been made.  \\
 
  
-The study by \cite{vempaty2011 स्वतः} introduced a method that employs finite state automata to identify possible words within compound words in Telugu. It is built using the syllables of base words, enabling the recognition of candidate words within compound structures. In a study conducted by \cite{nair2011developmentoa}, they designed an algorithm aimed at breaking down Malayalam compound words into a series of morphemes by employing multiple levels of finite state automata. In the paper \cite{shree2016उपन्यास} they have adopted an approach to the internal Sandhi splitting technique in the Kannada language. In the work by \cite{gupta2009 कार्यान्वयन} authors conducted Sandhi-Vichchhed on Hindi words and assessed their software using a dataset of over 200 words through their rule-based algorithm.
+The study by \cite{\dev vempaty2011 स्वतः} introduced a method that employs finite state automata to identify possible words within compound words in Telugu. It is built using the syllables of base words, enabling the recognition of candidate words within compound structures. In a study conducted by \cite{\dev nair2011developmentoa}, they designed an algorithm aimed at breaking down Malayalam compound words into a series of morphemes by employing multiple levels of finite state automata. In the paper \cite{\dev shree2016उपन्यास} they have adopted an approach to the internal Sandhi splitting technique in the Kannada language. In the work by \cite{\dev gupta2009 कार्यान्वयन} authors conducted Sandhi-Vichchhed on Hindi words and assessed their software using a dataset of over 200 words through their rule-based algorithm.
 
 %Tokenization is converting a text into a sequence of tokens (words, punctuation marks, etc.) and identifying sentence boundaries. A token may consist of any words, punctuation marks, symbols, numbers, acronyms, abbreviated characters with periods (e.g. Prof., Dr., Mr., etc.), etc. \\
-\section{संधी विभाजन} \label{संधी विभाजन}
-Sandhi splitting is the process of splitting a given composite word into its constituent word forms\footnote{पहले शब्द रूप को w1 कहा जाता है, दूसरे शब्द रूप को w2 कहा जाता है, और बाद के शब्दों को w3.. wn कहा जाता है।}. The task of sandhi splitting becomes complex in agglutinative languages like Telugu as tokens obtained through tokenization can contain more than one morphological word within them. So, these tokens require segmentation at a different level.  Sandhi splitting must be done as part of the tokenization step, as composite words cause the fusion of tokens. Tokenization serves as the initial step before engaging in sandhi splitting. This sequential approach ensures that the text is appropriately structured and analyzed, thus facilitating a deeper understanding of the intricate morphological processes. 
+\section{\dev संधी विभाजन} \label{\dev संधी विभाजन}
+Sandhi splitting is the process of splitting a given composite word into its constituent word forms\footnote{\dev पहले शब्द रूप को w1 कहा जाता है, दूसरे शब्द रूप को w2 कहा जाता है, और बाद के शब्दों को w3.. wn कहा जाता है।}. The task of sandhi splitting becomes complex in agglutinative languages like Telugu as tokens obtained through tokenization can contain more than one morphological word within them. So, these tokens require segmentation at a different level.  Sandhi splitting must be done as part of the tokenization step, as composite words cause the fusion of tokens. Tokenization serves as the initial step before engaging in sandhi splitting. This sequential approach ensures that the text is appropriately structured and analyzed, thus facilitating a deeper understanding of the intricate morphological processes. 
 
-\section{संधि के प्रकार} \label{संधि के प्रकार} 
+\section{\dev संधि के प्रकार} \label{\dev संधि के प्रकार} 
 Sandhi in Telugu is realized in two ways: Internal Sandhi and External Sandhi.
 Detailed explanations of Internal sandhi and External sandhi are given here:
-\subsection{आंतरिक संधि} \label{sec:आंतरिक संधि}
-Internal Sandhi, also known as \textit{अंतार} sandhi, refers to phonological changes that occur within a single word, typically due to morphological processes like inflection and derivation.
-\subsubsection{इंफ्लेक्शन:} Inflected words are base words that undergo grammatical changes to convey different meanings, such as verb conjugations, noun plurals, prepositions or postpositions, and case markers are considered as inflectional markers. Table \ref{तालिका:1} explains the inflectional suffixes in Telugu. 
+\subsection{\dev आंतरिक संधि} \label{sec:\dev आंतरिक संधि}
+Internal Sandhi, also known as \textit{\dev अंतार} sandhi, refers to phonological changes that occur within a single word, typically due to morphological processes like inflection and derivation.
+\subsubsection{\dev इंफ्लेक्शन:} Inflected words are base words that undergo grammatical changes to convey different meanings, such as verb conjugations, noun plurals, prepositions or postpositions, and case markers are considered as inflectional markers. Table \ref{\dev तालिका:1} explains the inflectional suffixes in Telugu. 
 \begin{table}[h!]
 \centering
     \begin{tabular}{l l l}
     \hline
-\textbf{शब्दरूपों } & \textbf{प्रतिफलन} & \textbf{चमकाना} \\ \hline
-\textit{कट्टीt\={ओ}}      & \textit{कट्टी }+\textit{ t\={ओ}}          &  `with the knife' \\
+\textbf{\dev शब्दरूपों } & \textbf{\dev प्रतिफलन} & \textbf{\dev चमकाना} \\ \hline
+\textit{\dev कट्टीt\={\dev ओ}}      & \textit{\dev कट्टी }+\textit{ t\={\dev ओ}}          &  `with the knife' \\
         &              knife + INS          &                  \\  
-\textit{gu\डी{ल}ल\={ओ}}       &  \textit{gu\डी{डी}i }+\textit{ लओ}           & `in the tempलe'  \\
+\textit{gu\\dev डी{\\dev डीev ल}\\dev डीev ल\={\\dev डीev ओ}}       &  \textit{gu\\dev डी{\dev डी}i }+\textit{ \\dev डीev ल\\dev डीev ओ}           & `in the temp\\dev डीev लe'  \\
          &               temple + LOC           &                  \\  
- \textit{\={यू}\d{ल}लयू}        & \textit{यूrयू }+\textit{ लयू}            & `viललages'       \\
+ \textit{\={\dev यू}\d{\dev ल}\dev ल\dev यू}        & \textit{\dev यूr\dev यू }+\textit{ \dev ल\dev यू}            & `vi\dev ल\dev लages'       \\
 &            village + PL               &                         \\  
-\tईxtit{c\={ई}st\={अ}\डी{डी}u}      & \tईxtit{cईs }+\tईxtit{ t\={अ} }+\tईxtit{ \डी{डी}u}       & `hई will डीo'   \\
+\t\\dev डीev ईxtit{c\={\\dev डीev ई}st\={\\dev डीev अ}\\dev डी{\dev डी}u}      & \t\\dev डीev ईxtit{c\\dev डीev ईs }+\t\\dev डीev ईxtit{ t\={\\dev डीev अ} }+\t\\dev डीev ईxtit{ \\dev डी{\dev डी}u}       & `h\\dev डीev ई will \dev डीo'   \\
  &                 come+will      &    \\
  &           -FUT+SG.3.M          &  \\ \hline
 \end{tabular}
-\caption{विभक्ति प्रत्यय}
-\label{तालिका:1}
+\caption{\dev विभक्ति प्रत्यय}
+\label{\dev तालिका:1}
 \end{table}
 
-\subsubsection{व्युत्पत्ति:} Derivation involves creating new words or modifying the meaning of existing words by adding prefixes, suffixes, or infixes. These affixes alter the root word's meaning or grammatical category. Table \ref{तालिका:2} explains the derivational suffixes in Telugu.
+\subsubsection{\dev व्युत्पत्ति:} Derivation involves creating new words or modifying the meaning of existing words by adding prefixes, suffixes, or infixes. These affixes alter the root word's meaning or grammatical category. Table \ref{\dev तालिका:2} explains the derivational suffixes in Telugu.
 %Derivation allows languages to expand their vocabulary. \\
 \begin{table}[h!]
     \centering
     \begin{tabular}{l l l}
     \hline
-   \textbf{शब्दरूपों} & \textbf{व्युत्पत्तियाँ} &  \textbf{चमकाना} \\ \hline
-   \textit{अम्दमयना} &  \textit{अम्दम}+\textit{ आयना}      &  `beauteous'   \\
+   \textbf{\dev शब्दरूपों} & \textbf{\dev व्युत्पत्तियाँ} &  \textbf{\dev चमकाना} \\ \hline
+   \textit{\dev अम्दमयना} &  \textit{\dev अम्दम}+\textit{ \dev आयना}      &  `beauteous'   \\
            &               pleasant + ADJV         &                  \\ 
-     \tईxtit{v\={ई}gअMg\={अ}}      & \tईxtit{v\={ई}gअM }+\tईxtit{ g\={अ}}          &  `fअstly'         \\
+     \t\dev ईxtit{v\={\dev ई}g\dev अMg\={\dev अ}}      & \t\dev ईxtit{v\={\dev ई}g\dev अM }+\t\dev ईxtit{ g\={\dev अ}}          &  `f\dev अstly'         \\
            &          fast + ADV                  &                  \\
-   \tईxtit{c\={ई}yaवड्डू} & \tईxtit{c\={ई}ya} + \tईxtit{वड्डू} &  `do not do' \\ 
+   \t\dev ईxtit{c\={\dev ई}ya\dev वड्डू} & \t\dev ईxtit{c\={\dev ई}ya} + \t\dev ईxtit{\dev वड्डू} &  `do not do' \\ 
      & do + not-AUX & \\
     \hline
     \end{tabular}
-    \caption{व्युत्पत्तिगत प्रत्यय}
-\label{तालिका:2}
+    \caption{\dev व्युत्पत्तिगत प्रत्यय}
+\label{\dev तालिका:2}
 \end{table}
 
 
-\subsection{बाह्य संधि}
-External sandhi, also known as \textit{बाह्या} sandhi, involves phonological changes that occur at the boundaries of words when they come into contact, either due to word combination or sentence formation as a result of stylistic variation.  External sandhi can be divided into two types.
-\subsubsection{यौगिक शब्द:}
+\subsection{\dev बाह्य संधि}
+External sandhi, also known as \textit{\dev बाह्या} sandhi, involves phonological changes that occur at the boundaries of words when they come into contact, either due to word combination or sentence formation as a result of stylistic variation.  External sandhi can be divided into two types.
+\subsubsection{\dev यौगिक शब्द:}
 Compound words are formed by combining two or more complete words to create a new word with a distinct meaning.  \\
-\textbf{उदाहरण:} 
+\textbf{\dev उदाहरण:} 
 \begin{enumerate}
     \item 
-\textit{r\={अ}m\={अ}lअyअM}      `Rअmअ's temple' = \textit{r\={अ}m\={अ}} + \textit{\={अ}lअyअM }     
-\item \textit{pअrअm\={अ}rdhअM}    `greअt meअning' = \textit{pअrअmअ} + \textit{अrdhअM}  
+\textit{r\={\dev अ}m\={\dev अ}l\dev अy\dev अM}      `R\dev अm\dev अ's temple' = \textit{r\={\dev अ}m\={\dev अ}} + \textit{\={\dev अ}l\dev अy\dev अM }     
+\item \textit{p\dev अr\dev अm\={\dev अ}rdh\dev अM}    `gre\dev अt me\dev अning' = \textit{p\dev अr\dev अm\dev अ} + \textit{\dev अrdh\dev अM}  
 \end{enumerate}
 
-\subsubsection{यौगिक शब्द या गैर यौगिक शब्दः} 
+\subsubsection{\dev यौगिक शब्द या गैर यौगिक शब्दः} 
 Composite words, also known as Non-compound words, contain two or more complete words within them but do not derive new or distinct meanings from this combination. Since these composite words do not derive new meanings on combining, these word forms are considered as two different tokens and hence to be split. \\
-\textbf{उदाहरण:} 
+\textbf{\dev उदाहरण:} 
 \begin{enumerate}
-    \आईटीem \टीexटीआईटी{\={आई}M\डी{टी}आईkocc\={अ}\डी{डी}u} = \टीexटीआईटी{\={आई}M\डी{टी}आईkआई} + \टीexटीआईटी{occ\={अ}\डी{डी}u}   \\
+    \\\dev डीev आई\\dev डीev टीem \\\dev डीev टीex\\dev डीev टी\\dev डीev आई\\dev डीev टी{\={\\dev डीev आई}M\\dev डी{\\dev डीev टी}\\dev डीev आईkocc\={\\dev डीev अ}\\dev डी{\dev डी}u} = \\\dev डीev टीex\\dev डीev टी\\dev डीev आई\\dev डीev टी{\={\\dev डीev आई}M\\dev डी{\\dev डीev टी}\\dev डीev आईk\\dev डीev आई} + \\\dev डीev टीex\\dev डीev टी\\dev डीev आई\\dev डीev टी{occ\={\\dev डीev अ}\\dev डी{\dev डी}u}   \\
 home + come-PST.SG.3.M   
-\item  \textit{vअcc\={अ}nअnn\={अ}\डी{डी}u} = \textit{vअcc\={अ}nu} + \textit{अnn\={अ}\डी{डी}u}    \\
+\item  \textit{v\\dev डीev अcc\={\\dev डीev अ}n\\dev डीev अnn\={\\dev डीev अ}\\dev डी{\dev डी}u} = \textit{v\\dev डीev अcc\={\\dev डीev अ}nu} + \textit{\\dev डीev अnn\={\\dev डीev अ}\\dev डी{\dev डी}u}    \\
 come-PST.SG.3 + say-PST.SG.3.M  
-\itईm  \tईxtit{अtअnओcc\={अ}\डी{डी}\={ई}m\={ओ}}  = \tईxtit{अtअnu} + \tईxtit{ओcc\={अ}\डी{डी}u} + \tईxtit{\={ई}mओ} =    \\
+\it\dev ईm  \t\dev ईxtit{\\d\dev ईv डी\dev ईv अt\\d\dev ईv डी\dev ईv अn\dev ओcc\={\\d\dev ईv डी\dev ईv अ}\\d\dev ईv डी{\d\dev ईv डी}\={\dev ई}m\={\dev ओ}}  = \t\dev ईxtit{\\d\dev ईv डी\dev ईv अt\\d\dev ईv डी\dev ईv अnu} + \t\dev ईxtit{\dev ओcc\={\\d\dev ईv डी\dev ईv अ}\\d\dev ईv डी{\d\dev ईv डी}u} + \t\dev ईxtit{\={\dev ई}m\dev ओ} =    \\
 `he + come-PST.SG.3.M + emo-ADV 
 \end{enumerate}
 
 
 
-\section{संधी विभाजन की जरूरत} \label{संधी विभाजन की जरूरत}
+\section{\dev संधी विभाजन की जरूरत} \label{\dev संधी विभाजन की जरूरत}
 This explicit focus on the sandhi split of composite words is essential for several key reasons:
 
 \begin{enumerate}
-    \item \textbf{रूपात्मक भेद:} Composite words often consist of two or more fully formed word forms, each carrying different roots and corresponding grammatical features. These morphological differences are crucial to understanding the structure and meaning of the word. The language maintains clarity in its morphological structure by splitting these word forms. 
+    \item \textbf{\dev रूपात्मक भेद:} Composite words often consist of two or more fully formed word forms, each carrying different roots and corresponding grammatical features. These morphological differences are crucial to understanding the structure and meaning of the word. The language maintains clarity in its morphological structure by splitting these word forms. 
 % \textbf{Examples:} \\
 %     \textit{iMtiki} + \textit{oVccAdu} = \textit{IMtikoVccAdu}  \\
 % home + come-PST.SG.3.M  
 
-    \item \textbf{वाक्यविन्यास भिन्नताएं:} In composite words, the constituent word forms can display various syntactic relationships. These relationships help in understanding the overall sentence structure and meaning. Splitting these word forms helps disambiguate syntactic relationships and ensure the sentence retains its intended syntax. 
+    \item \textbf{\dev वाक्यविन्यास भिन्नताएं:} In composite words, the constituent word forms can display various syntactic relationships. These relationships help in understanding the overall sentence structure and meaning. Splitting these word forms helps disambiguate syntactic relationships and ensure the sentence retains its intended syntax. 
 %     \textbf{Examples:} \\
 %     \textit{vaccAnu} + \textit{annAdu} = \textit{vaccAnannAdu}  \\
 %     \textit{awanu} + \textit{oVccAdu} + \textit{emo} = \textit{awanoVccAdemo}    \\
 % `he + come-PST.SG.3.M + emo-ADV\\
 % come-PST.SG.3 + say-PST.SG.3.M  
-    \item \textbf{शब्दार्थ की स्पष्टता:} Composite words may convey multiple, distinct lexical senses when examined as separate components. Splitting them into their constituent parts enables a clearer understanding of the individual lexical meanings they contribute to the overall context. Combining multiple roots and grammatical features often leads to nuanced and context-specific meanings. Sandhi rules help in preserving and revealing these semantic nuances, ensuring that the intended message is conveyed accurately.
+    \item \textbf{\dev शब्दार्थ की स्पष्टता:} Composite words may convey multiple, distinct lexical senses when examined as separate components. Splitting them into their constituent parts enables a clearer understanding of the individual lexical meanings they contribute to the overall context. Combining multiple roots and grammatical features often leads to nuanced and context-specific meanings. Sandhi rules help in preserving and revealing these semantic nuances, ensuring that the intended message is conveyed accurately.
 \end{enumerate}
 
-\section{संधि विभाजन के नियम} \label{संधि विभाजन के नियम}
+\section{\dev संधि विभाजन के नियम} \label{\dev संधि विभाजन के नियम}
  Sandhi rules allow us to unravel the complexities of composite words, leading to a deeper comprehension of their structure, syntax, and meaning in language analysis and interpretation. These rules for sandhi are made based on the distinction between the Major and Minor categories. Major categories in Telugu, such as nouns (N), verbs (V), pronouns (PR), adjectives (JJ), and number words, have the capacity to take inflectional and derivational suffixes and often carry the core meaning in a sentence. Minor categories in Telugu, including quantifiers (QT), particles (RP), quotatives (UT), intensifiers (INTF), negations (NEG), etc., are often considered as closed-class words, and they are more stable in their form and do not readily take inflections or any derivational suffixes. We identified four major contexts in which word forms are conjoined that need to be split. The contexts are: \\
 \begin{enumerate}
     \item Major Categories + Major Categories   \\
-    This combination involves sandhi between two major categories of words. Examples are given in table \ref{तालिका:3}.
+    This combination involves sandhi between two major categories of words. Examples are given in table \ref{\dev तालिका:3}.
     \begin{table*}[h!]
         \centering
         \begin{tabular}{l l l}
              \hline
-   \textbf{w1 + w2}             &  \textbf{w1}         & \textbf{w2}          \\  \hline
-     \tईxtit{डी\={ई}vu\डी{डी}आईसीना}     & \tईxtit{डी\={ई}vu\डी{डी}u}(N) `goडी'  & \tईxtit{आईसीना}(V) `givईn'   \\  
-     \tईxtit{m\={ई}manuk\={ओ}vaccu}   & \tईxtit{m\={ई}mu}(PR) `wई'   & \tईxtit{anuk\={ओ}vaccu}(V) `thओught' \\ 
-     \textit{vअcc\={अ}\डी{डी}okअs\={अ}ri} &  \textit{vअcc\={अ}\डी{डी}u}(V) `come-PST.M.SG' & \textit{okअs\={अ}ri}(N) `once'	\\ 
-     \textit{आयदमटस्थुला} & \textit{आयडू}(N) `five' &  \textit{अमतस्तुला}(N) `floors' \\ \hline
+   \textbf{\dev w1 + w2}             &  \textbf{\dev w1}         & \textbf{\dev w2}          \\  \hline
+     \t\\dev डीev ईxtit{\dev डी\={\\dev डीev ई}vu\\dev डी{\dev डी}\dev आईसीना}     & \t\\dev डीev ईxtit{\dev डी\={\\dev डीev ई}vu\\dev डी{\dev डी}u}(N) `go\dev डी'  & \t\\dev डीev ईxtit{\dev आईसीना}(V) `giv\\dev डीev ईn'   \\  
+     \t\dev ईxtit{m\={\dev ई}manuk\={\dev ओ}vaccu}   & \t\dev ईxtit{m\={\dev ई}mu}(PR) `w\dev ई'   & \t\dev ईxtit{anuk\={\dev ओ}vaccu}(V) `th\dev ओught' \\ 
+     \textit{v\\dev डीev अcc\={\\dev डीev अ}\\dev डी{\dev डी}ok\\dev डीev अs\={\\dev डीev अ}ri} &  \textit{v\\dev डीev अcc\={\\dev डीev अ}\\dev डी{\dev डी}u}(V) `come-PST.M.SG' & \textit{ok\\dev डीev अs\={\\dev डीev अ}ri}(N) `once'	\\ 
+     \textit{\dev आयदमटस्थुला} & \textit{\dev आयडू}(N) `five' &  \textit{\dev अमतस्तुला}(N) `floors' \\ \hline
         \end{tabular}
-        \caption{प्रमुख श्रेणियाँ (w1) + प्रमुख श्रेणियाँ (w2)}
-        \label{तालिका:3}
+        \caption{\dev प्रमुख श्रेणियाँ (w1) + प्रमुख श्रेणियाँ (w2)}
+        \label{\dev तालिका:3}
     \end{table*}
     \item Minor Categories + Minor Categories \\
-    This combination involves sandhi between two minor categories of words. Examples are given in table \ref{तालिका:4}.
+    This combination involves sandhi between two minor categories of words. Examples are given in table \ref{\dev तालिका:4}.
 
 \begin{table*}[h!]
     \centering
     \begin{tabular}{l l l}
     \hline
-    \textbf{w1 + w2}  & \textbf{w1}    & \textbf{w2} \\ \hline
-    \tईxtit{l\={ई}\डी{डी}akka\डी{डी}a} & \tईxtit{l\={ई}\डी{डी}u} `not' & \tईxtit{akka\डी{डी}a} `thईrई'  \\ 
-    \textit{ippu\डी{डी}akka\डी{डी}a} & \textit{ippu\डी{डी}u} `now' & \textit{akka\डी{डी}a} `there' \\ 
-    \textआईt{appu\डी{डी}aMडीarआईk\={आई}} & \textआईt{appu\डी{डी}u} `then' & \textआईt{aMडीarआईk\={आई}} `all'  
+    \textbf{\dev w1 + w2}  & \textbf{\dev w1}    & \textbf{\dev w2} \\ \hline
+    \t\\dev डीev ईxtit{l\={\\dev डीev ई}\\dev डी{\dev डी}akka\\dev डी{\dev डी}a} & \t\\dev डीev ईxtit{l\={\\dev डीev ई}\\dev डी{\dev डी}u} `not' & \t\\dev डीev ईxtit{akka\\dev डी{\dev डी}a} `th\\dev डीev ईr\\dev डीev ई'  \\ 
+    \textit{ippu\\dev डी{\dev डी}akka\\dev डी{\dev डी}a} & \textit{ippu\\dev डी{\dev डी}u} `now' & \textit{akka\\dev डी{\dev डी}a} `there' \\ 
+    \text\dev आईt{appu\\dev डी{\dev डी}aM\dev डीar\dev आईk\={\dev आई}} & \text\dev आईt{appu\\dev डी{\dev डी}u} `then' & \text\dev आईt{aM\dev डीar\dev आईk\={\dev आई}} `all'  
     \\ 
-    \टीexटीiटी{ekka\डी{डी}ikaM\डी{टी}e} & \टीexटीiटी{ekka\डी{डी}iki} `where' & \टीexटीiटी{aM\डी{टी}e} `means' \\ \hline
+    \\dev टीex\dev टीi\dev टी{ekka\\dev डी{\dev डी}ikaM\\dev डी{\dev टी}e} & \\dev टीex\dev टीi\dev टी{ekka\\dev डी{\dev डी}iki} `where' & \\dev टीex\dev टीi\dev टी{aM\\dev डी{\dev टी}e} `means' \\ \hline
     \end{tabular}
-    \caption{छोटी श्रेणियाँ (w1) + छोटी श्रेणियाँ (w2)}
-    \label{तालिका:4}
+    \caption{\dev छोटी श्रेणियाँ (w1) + छोटी श्रेणियाँ (w2)}
+    \label{\dev तालिका:4}
 \end{table*}
 
 
     \item Major Categories + Minor Categories   \\
-    This combination is the interaction between major categories and minor categories. Major categories provide the core meaning, while minor categories modify the sense of the sentence being in the W2 position. Examples are given in table \ref{तालिका:5}.
+    This combination is the interaction between major categories and minor categories. Major categories provide the core meaning, while minor categories modify the sense of the sentence being in the W2 position. Examples are given in table \ref{\dev तालिका:5}.
     \begin{table*}[h!]
     \centering
     \begin{tabular}{l l l l}
     \hline
-    \textbf{w2 प्रकार} & \textbf{w1 + w2} & \textbf{w1} & \textbf{w2}  \\ \hline
-    \textbf{रियायती} & \textit{koM\डी{डी}अlअyn\={अ}} & \textit{koM\डी{डी}अlu} (N) `mountअins' & \textit{अyin\={अ} ‘}even though\textit{'}  \\ 
-    \textbf{सशर्त} & \textit{पिल्लालाईट} & \textit{पिलालू} (N) `children' &  \textit{आयिते'}if\textit{'}  \\ 
-    \textbf{परिमापक} & \textit{अbhiv\d{आर}ddhअMt\={अ}} & \textit{अbhiv\d{आर}ddhi} (N) `development' & \textit{अMt\={अ}/अMtअ} ‘अll (thअt much)‘  \\ 
-    \tईxtbf{अंतर्वर्गीय}  & \tईxtआईt{\={अ}h\={अ}r\={अ}l\={ई}m\={आई}} & \tईxtआईt{\={अ}h\={अ}r\={अ}lu}(N) `food' & \tईxtआईt{\={ई}m\={आई}} ‘Whअt’ \\
-    \textbf{दूरस्थ}  & \textit{v\={अ}\डी{ल}लअkkअ\डी{डी}अ} & \textit{v\={अ}\डी{ल}लu} (PR) `they' & \textit{अkkअ\डी{डी}अ} ‘pलअce’ \\
-    \टीexटीbf{समीपस्थ} & \टीexटीiटी{पिल्ललिटला} & \टीexटीiटी{पिलालू} (N) `children' & \टीexटीiटी{i\d{टी}l\={अ}} ‘mअnner’  \\ \hline
+    \textbf{\dev w2 प्रकार} & \textbf{\dev w1 + w2} & \textbf{\dev w1} & \textbf{\dev w2}  \\ \hline
+    \textbf{\\dev डीev रियायती} & \textit{koM\\dev डी{\dev डी}\dev अl\dev अyn\={\dev अ}} & \textit{koM\\dev डी{\dev डी}\dev अlu} (N) `mount\dev अins' & \textit{\dev अyin\={\dev अ} ‘}even though\textit{\dev '}  \\ 
+    \textbf{\dev सशर्त} & \textit{\dev पिल्लालाईट} & \textit{\dev पिलालू} (N) `children' &  \textit{\dev आयिते'}if\textit{\dev '}  \\ 
+    \textbf{\dev परिमापक} & \textit{\dev अbhiv\d{\dev आर}ddh\dev अMt\={\dev अ}} & \textit{\dev अbhiv\d{\dev आर}ddhi} (N) `development' & \textit{\dev अMt\={\dev अ}/\dev अMt\dev अ} ‘\dev अll (th\dev अt much)‘  \\ 
+    \t\dev ईxtbf{\d\dev ईv अंतर्वर्गीय}  & \t\dev ईxt\dev आईt{\={\d\dev ईv अ}h\={\d\dev ईv अ}r\={\d\dev ईv अ}l\={\dev ई}m\={\dev आई}} & \t\dev ईxt\dev आईt{\={\d\dev ईv अ}h\={\d\dev ईv अ}r\={\d\dev ईv अ}lu}(N) `food' & \t\dev ईxt\dev आईt{\={\dev ई}m\={\dev आई}} ‘Wh\d\dev ईv अt’ \\
+    \textbf{\\dev डीev दूरस्थ}  & \textit{v\={\\dev डीev अ}\\dev डी{\\dev डीev ल}\\dev डीev ल\\dev डीev अkk\\dev डीev अ\\dev डी{\dev डी}\\dev डीev अ} & \textit{v\={\\dev डीev अ}\\dev डी{\\dev डीev ल}\\dev डीev लu} (PR) `they' & \textit{\\dev डीev अkk\\dev डीev अ\\dev डी{\dev डी}\\dev डीev अ} ‘p\\dev डीev ल\\dev डीev अce’ \\
+    \\dev टीex\dev टीbf{\dev समीपस्थ} & \\dev टीex\dev टीi\dev टी{\dev पिल्ललिटला} & \\dev टीex\dev टीi\dev टी{\dev पिलालू} (N) `children' & \\dev टीex\dev टीi\dev टी{i\d{\dev टी}l\={\dev अ}} ‘m\dev अnner’  \\ \hline
     \end{tabular}       
-    \caption{प्रमुख श्रेणियाँ (w1) + लघु श्रेणी (w2)}
-    \label{तालिका:5}
+    \caption{\dev प्रमुख श्रेणियाँ (w1) + लघु श्रेणी (w2)}
+    \label{\dev तालिका:5}
     \end{table*}
 
     
     \item Minor Categories + Major Categories \\
-    In this combination, minor categories are supplementary to major categories, often modifying or specifying the meaning of the major category word in the W2 position. Examples are given in table \ref{तालिका:6}.
+    In this combination, minor categories are supplementary to major categories, often modifying or specifying the meaning of the major category word in the W2 position. Examples are given in table \ref{\dev तालिका:6}.
     \begin{table*}[h!]
     \centering
     \begin{tabular}{l l l l}
     \hline 
-    \textbf{w1 प्रकार} &  \textbf{w1 + w2} & \textbf{w1} &  \textbf{w2}  \\ \hline
-    \textbf{परिमापक} & \textit{अमदारुन्ना} &  \textit{अमदारू} ‘that many /so many (people)’ & \textit{उन्ना} (V) `to be'  \\ 
-    \टीईxटीbf{अंतर्वर्गीय} & \टीईxटीiटी{\={ई}mi\d{टी}अmm\={अ}yi} & \टीईxटीiटी{\={ई}mi\d{टी}i} ‘Whअटी’ &\टीईxटीiटी{अmm\={अ}yi} (N) `girl'  \\
-    \textbf{दूरस्थ} & \textit{akka\डी{डी}ओकारू} & \textit{akka\डी{डी}a} ‘place’ & \textit{ओकारू} (N) `one person'  \\
-    \textbf{समीपस्थ} & \textit{ikkअ\डी{डी}unnअv\={अ}\डी{ल}लu}  & \textit{ikkअ\डी{डी}अ} ‘pलअce’ & \textit{unnअv\={अ}\डी{ल}लu} (N) `peopलe'  \\ \hलine
+    \textbf{\dev w1 प्रकार} &  \textbf{\dev w1 + w2} & \textbf{\dev w1} &  \textbf{\dev w2}  \\ \hline
+    \textbf{\dev परिमापक} & \textit{\dev अमदारुन्ना} &  \textit{\dev अमदारू} ‘that many /so many (people)’ & \textit{\dev उन्ना} (V) `to be'  \\ 
+    \\dev टी\dev ईx\dev टीbf{\d\dev ईv अंतर्वर्गीय} & \\dev टी\dev ईx\dev टीi\dev टी{\={\dev ई}mi\d{\dev टी}\dev अmm\={\dev अ}yi} & \\dev टी\dev ईx\dev टीi\dev टी{\={\dev ई}mi\d{\dev टी}i} ‘Wh\dev अ\dev टी’ &\\dev टी\dev ईx\dev टीi\dev टी{\dev अmm\={\dev अ}yi} (N) `girl'  \\
+    \textbf{\\dev डीev दूरस्थ} & \textit{akka\\dev डी{\dev डी}\dev ओकारू} & \textit{akka\\dev डी{\dev डी}a} ‘place’ & \textit{\dev ओकारू} (N) `one person'  \\
+    \textbf{\\dev डीev समीपस्थ} & \textit{ikk\dev अ\\dev डी{\dev डी}unn\dev अv\={\dev अ}\\dev डी{\dev ल}\dev लu}  & \textit{ikk\dev अ\\dev डी{\dev डी}\dev अ} ‘p\dev ल\dev अce’ & \textit{unn\dev अv\={\dev अ}\\dev डी{\dev ल}\dev लu} (N) `peop\dev लe'  \\ \h\dev लine
     \end{tabular}       
-    \caption{छोटी श्रेणियाँ + प्रमुख श्रेणियाँ}
-    \label{तालिका:6}
+    \caption{\dev छोटी श्रेणियाँ + प्रमुख श्रेणियाँ}
+    \label{\dev तालिका:6}
     \end{table*}
 \end{enumerate}
 
-\section{क्रियान्वयन} \label{क्रियान्वयन}
-\subsection{एचआरएफ}
+\section{\dev क्रियान्वयन} \label{\dev क्रियान्वयन}
+\subsection{\dev एचआरएफ}
 \begin{table}[h!]
 %\centering
 \setlength{\tabcolsep}{1em}
 \begin{tabular} {| l | l |} 
     \hline
-    \textbf{प्रकार} & \textbf{सटीकता} \\
+    \textbf{\dev प्रकार} & \textbf{\dev सटीकता} \\
   \hline
    Transformer & 8.97 \\
   \hline
@@ -309,23 +309,23 @@ This explicit focus on the sandhi split of composite words is essential for seve
    Transformer with Bpemb & 93.58 \\
    \hline
 \end{tabular}
-\caption{परिणाम}
-\label{तालिका:7}
+\caption{\dev परिणाम}
+\label{\dev तालिका:7}
 \end{table}
 
 
-In the first experiment, we trained the model using the basic transformer without any pre-trained word embeddings. The model is trained up to 50000 steps. Since it is a basic one and due to less data, the results are moderate as shown in table \ref{तालिका:7}. \\ 
+In the first experiment, we trained the model using the basic transformer without any pre-trained word embeddings. The model is trained up to 50000 steps. Since it is a basic one and due to less data, the results are moderate as shown in table \ref{\dev तालिका:7}. \\ 
 
-In the second experiment, we trained the model using Facebook's FastText \cite{bojanowski-etal-2017-समृद्ध करना} Telugu word embeddings. We have trained up to 3000 steps and the results obtained are promising, which can be seen in the table \ref{तालिका:7}. \\
+In the second experiment, we trained the model using Facebook's FastText \cite{\dev bojanowski-etal-2017-समृद्ध करना} Telugu word embeddings. We have trained up to 3000 steps and the results obtained are promising, which can be seen in the table \ref{\dev तालिका:7}. \\
 
- In the third experiment, we trained the model using Bpemb \cite{हेन्ज़रलिंग-स्ट्रब-2018-bpemb} Telugu subword embeddings. In this case, we first tokenized the input and output text using subwords or byte pair encoding. The subword embeddings have a similar format as that of FastText embeddings. We have trained up to 2000 steps and the results obtained are shown in the table \ref{तालिका:7}.
+ In the third experiment, we trained the model using Bpemb \cite{\dev हेन्ज़रलिंग-स्ट्रब-2018-bpemb} Telugu subword embeddings. In this case, we first tokenized the input and output text using subwords or byte pair encoding. The subword embeddings have a similar format as that of FastText embeddings. We have trained up to 2000 steps and the results obtained are shown in the table \ref{\dev तालिका:7}.
 
 \begin{table}[h!]
  \centering
  \setlength{\tabcolsep}{1em}
  \begin{tabular}{|l|l|}
  \hline
- \textbf{पैरामीटर} & \textbf{मूल्य}\\
+ \textbf{\dev पैरामीटर} & \textbf{\dev मूल्य}\\
  \hline
  Subword Embedding Size & 300\\
  Encoder Layers & 6\\
@@ -340,8 +340,8 @@ In the second experiment, we trained the model using Facebook's FastText \cite{b
  Optimizer & Adam\\
  \hline
  \end{tabular}
- \caption{ट्रांसफार्मर मॉडल का विन्यास}
- \label{तालिका:8}
+ \caption{\dev ट्रांसफार्मर मॉडल का विन्यास}
+ \label{\dev तालिका:8}
 \end{table}
 
 
@@ -349,7 +349,7 @@ In the second experiment, we trained the model using Facebook's FastText \cite{b
 %\subsection{Results:} \la
 
 
-\section{निष्कर्ष और भविष्य का कार्य}  \label{निष्कर्ष और भविष्य का कार्य:}
+\section{\dev निष्कर्ष और भविष्य का कार्य}  \label{\dev निष्कर्ष और भविष्य का कार्य:}
 Telugu being an agglutinating language needs external sandhi splitting for the downstream applications in NLP. 
 From the results, it can be inferred that the performance improves significantly when pre-trained embeddings such as FastText word embeddings and Bpemb subword embeddings are used. Future experiments can be conducted using more data with pre-trained transformer models and experimenting with Large Language Models (LLM) to get better results.
  
@@ -376,7 +376,7 @@ From the results, it can be inferred that the performance improves significantly
 % Additional elements were taken from the formatting instructions of the \emph{International Joint Conference on Artificial Intelligence} and the \emph{Conference on Computer Vision and Pattern Recognition}.
 
 % Entries for the entire Anthology, followed by custom entries
-\bibliography{एंथोलॉजी, कस्टम}
+\bibliography{\dev एंथोलॉजी, कस्टम}
 
 % \appendix
 

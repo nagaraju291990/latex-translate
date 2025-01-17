@@ -37,7 +37,7 @@ def extract_latex(text):
 			print(f"Translating: {sentence}")
 			logger.info("Translating after patter match sentence=|%s|" %(sentence))
 			try:
-				translations[sentence] = call_mt(sentence)  # translator.translate(sentence, dest="en").text
+				translations[sentence] = "\dev " +  call_mt(sentence)  # translator.translate(sentence, dest="en").text
 				logger.info("after call_mt function:|got translation=|%s|" %(translations[sentence]))
 			except Exception as e:
 				logger.info("after call_mt function:|got translation error for sentence=|%s|" %(sentence))
@@ -75,6 +75,10 @@ def process_line(line):
 			logger.info("Go to extract latext text function :|%s|" %(line))
 			translated_text = extract_latex(line)
 			translated_text = translated_text + comment_part
+			if(re.search(r'\\title', line)):
+				logger.info("Return as line contains title command:|%s|" %(line))
+				font_line = '\\usepackage[T1]{fontenc}\n\\usepackage{fontspec}\n\\newfontfamily{\\dev}[Script=Devanagari]{Lohit-Devanagari}'
+				translated_text = font_line + "\n" + line
 			logger.info("After combining translate and comment part:|%s|" %(translated_text))
 			return translated_text
 		
@@ -82,6 +86,7 @@ def process_line(line):
 	if any(command in line for command in ignored_commands):
 		logger.info("Return as line contains ignored command:|%s|" %(line))
 		return line
+	
 	
 	logger.info("Going to extract latext function:|%s|" %(line))
 	translated_text = extract_latex(line)
