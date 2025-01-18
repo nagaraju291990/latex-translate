@@ -1,0 +1,303 @@
+% This must be in the first 5 lines to tell arXiv to use pdfLaTeX, which is strongly recommended.
+%\pdfoutput=1
+% In particular, the hyperref package requires pdfLaTeX in order to break URLs across lines.
+
+
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+
+
+% Remove the "review" option to generate the final version.
+\usepackage[review]{acl}
+\usepackage{booktabs}
+% Standard package includes
+\usepackage{times}
+\usepackage{tablefootnote}
+\hyphenpenalty=1050 %increase value to decrease hyphenated words
+\usepackage{latexsym}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+
+ 
+\usepackage{multirow}
+
+\usepackage{gb4e}
+\noautomath
+\usepackage{leipzig}
+\makeglossaries
+\usepackage{linguex}
+\usepackage{tabularx}
+\usepackage{babel}
+\usepackage[T1]{fontenc}
+% For Vietnamese characters
+% \usepackage[T5]{fontenc}
+% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
+
+% This assumes your files are encoded as UTF8
+\usepackage[utf8]{inputenc}
+\setlength\titlebox{5cm}
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
+\usepackage{microtype}
+
+% This is also not strictly necessary, and may be commented out.
+% However, it will improve the aesthetics of text in
+% the typewriter font.
+\usepackage{inconsolata}
+
+% If the title and author information does not fit in the area allocated, uncomment the following
+%
+%\setlength\titlebox{<dim>}
+%
+% and set <dim> to something 5cm or larger.
+\usepackage[T1]{fontenc}
+\usepackage{fontspec}
+\newfontfamily{\dev}[Script=Devanagari]{Lohit-Devanagari}
+
+\title{A Transformer-Based Sandhi Splitter for Telugu}
+
+% Author information can be set in various styles:
+% For several authors from the same institution:
+% \author{Author 1 \and ... \and Author n \\
+%         Address line \\ ... \\ Address line}
+% if the names do not fit well on one line use
+%         Author 1 \\ {\bf Author 2} \\ ... \\ {\bf Author n} \\
+% For authors from different institutions:
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \And  ... \And
+%         Author n \\ Address line \\ ... \\ Address line}
+% To start a separate ``row'' of authors use \AND, as in
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \AND
+%         Author 2 \\ Address line \\ ... \\ Address line \And
+%         Author 3 \\ Address line \\ ... \\ Address line}
+
+\author{First Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\\And
+  Second Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\}
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+
+% Why Sandhi Split?
+
+% External Sandhi, esp. composite wordforms with different linguistic roles.
+
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+\end{abstract}
+
+
+\section{Introduction}
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+Internal sandhi refers to different types of sound changes that occur within words (internally) in the word-formation processes, such as inflection and derivation, whereas external sandhi refers to sound changes that happen between two or more fully-formed word boundaries (externally). In our study compound words are considered as single tokens and can not be split because as they derive new lexical sense on combining. The composite words which are non-compound words in External sandhi do not derive new meanings on combining, these word forms are considered as two different tokens and we consider these to be the split points in our model.  The detailed explanation of types of sandhi is explained in section \ref{Types of Sandhi}. \\
+
+
+
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है।% as explained in section \ref{Need for Sandhi Splitting}. 
+
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+
+
+% <Improvement>
+
+% One/two- What kind of Sandhi we deal with?
+
+%  -- Composite words: Compounds and non-compounds
+
+%  -- Composite words which are non-compounds
+
+% Why do we need to split? Linguistic roles
+
+% NLP downstream tasks
+
+
+
+\section{Sandhi in Telugu}
+Telugu is an agglutinative language as it forms words by attaching various morphemes (meaningful word units) as suffixes to a root or base word \cite{krishnamurti1985grammar}.  These morphemes can convey grammatical information such as gender, number, person, case markers, tense, aspect, mood, and more. Telugu nouns can be highly inflected to indicate case and number. Telugu verbs are also richly inflected, with extensive conjugation patterns for tense, aspect, mood, gender, person, and number. In Telugu, there are contexts where two/more grammatically formed word forms can be joined together. We refer to them as composite words or non-compounds as they must be split before processing them. These split words are considered tokens. \\
+
+
+The rest of the paper is organized as follows: Section \ref{Related Work} discusses the review and comparison of existing approaches. Sections \ref{Sandhi Splitting} and  \ref{Types of Sandhi} explain the sandhi splitting and types of sandhi. Section \ref{Rules for Sandhi Splitting} explains the rules for sandhi splitting. Section \ref{Implementation} discusses an overview of the experiment and evaluation of approaches ending with section \ref{Conclusion and Future work:} with conclusion and future work. 
+
+
+
+\section{Related Work}\label{Related Work}
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।\\%This process is essential to enable further downstream analysis.
+
+
+A rule-based sandhi splitter is built as part of morphological analyser and spell checker tool for Telugu \cite{Rao2012}. There are about 250 split rules are hand-crafted and the accuracy is about 95\%. When it comes to the new word which is not part of the rule is not splitted in this approach.
+
+In the paper \cite{kuncham2015statistical} the authors have employed a statistical method to perform Sandhi splitting in the Telugu and Malayalam languages. The testing results indicate an accuracy of 89.07\% for Telugu and 90.50\% for Malayalam, demonstrating the effectiveness of the approach. This methodology comprises two main components: segmentation and word generation, both of which utilize Conditional Random Fields (CRFs) as a key tool. \cite{devadath2014sandhi} in their work, they devised a hybrid method that leverages the phonological changes occurring when words are joined together in the context of external sandhi. This approach combines the statistical identification of split points with the application of predefined character-level linguistic rules. As a result, their system currently achieves an accuracy rate of 91.1\%. In the study by \cite{devadath2016significance} authors have addressed the issues related to Telugu treebanking, in the context of external sandhi. Explained the challenges posed by external sandhi in the syntactic annotation of Telugu sentences. Their experiment using the statistical parser to empirically validate the improvements made to the treebank stating that even the separation of a single type of external sandhi significantly enhances overall parsing accuracy. 
+
+% These works are more similar to our study as the method of implementation of sandhi splitting is on composite words, though there is no explicit explanation of sandhi splitting externally and internally has been made.  \\
+
+
+
+The study by \cite{vempaty2011automatic} introduced a method that employs finite state automata to identify possible words within compound words in Telugu. It is built using the syllables of base words, enabling the recognition of candidate words within compound structures. In a study conducted by \cite{Nair2011DevelopmentOA}, they designed an algorithm aimed at breaking down Malayalam compound words into a series of morphemes by employing multiple levels of finite state automata. In the paper \cite{shree2016novel} they have adopted an approach to the internal Sandhi splitting technique in the Kannada language. In the work by \cite{gupta2009implementation} authors conducted Sandhi-Vichchhed on Hindi words and assessed their software using a dataset of over 200 words through their rule-based algorithm.
+
+
+%Tokenization is converting a text into a sequence of tokens (words, punctuation marks, etc.) and identifying sentence boundaries. A token may consist of any words, punctuation marks, symbols, numbers, acronyms, abbreviated characters with periods (e.g. Prof., Dr., Mr., etc.), etc. \\
+
+\section{Sandhi Splitting}\label{Sandhi Splitting}
+\dev यह एक टेस्ट है।\footnote{the first wordform is termed as W1, the second wordform as W2, and subsequent words are termed W3... Wn.}\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+
+\section{Types of Sandhi}\label{Types of Sandhi}
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+\dev यह एक टेस्ट है।
+\subsection{Internal Sandhi}\label{sec:Internal Sandhi}
+\dev यह एक टेस्ट है।\textit{antar}\dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+\subsubsection{Inflections:} Inflected words are base words that undergo grammatical changes to convey different meanings, such as verb conjugations, noun plurals, prepositions or postpositions, and case markers are considered as inflectional markers. Table \ref{table:1} explains the inflectional suffixes in Telugu. 
+
+
+
+
+\section{Need for Sandhi Splitting}\label{Need for Sandhi Splitting}
+\dev यह एक टेस्ट है।
+
+\begin{enumerate}
+
+\item\textbf{Morphological Distinctions:}\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+% \textbf{Examples:} \\
+
+%     \textit{iMtiki} + \textit{oVccAdu} = \textit{IMtikoVccAdu}  \\
+
+% home + come-PST.SG.3.M  
+
+
+\item\textbf{Syntactic Variations:}\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+%     \textbf{Examples:} \\
+
+%     \textit{vaccAnu} + \textit{annAdu} = \textit{vaccAnannAdu}  \\
+
+%     \textit{awanu} + \textit{oVccAdu} + \textit{emo} = \textit{awanoVccAdemo}    \\
+
+% `he + come-PST.SG.3.M + emo-ADV\\
+
+% come-PST.SG.3 + say-PST.SG.3.M  
+
+\item\textbf{Semantic Clarity:}\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+\end{enumerate}
+
+
+\section{Rules for Sandhi Splitting}\label{Rules for Sandhi Splitting}
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।\\
+
+
+In the first experiment, we trained the model using the basic transformer without any pre-trained word embeddings. The model is trained up to 50000 steps. Since it is a basic one and due to less data, the results are moderate as shown in table \ref{table:7}. \\ 
+
+
+In the second experiment, we trained the model using Facebook's FastText \cite{bojanowski-etal-2017-enriching} Telugu word embeddings. We have trained up to 3000 steps and the results obtained are promising, which can be seen in the table \ref{table:7}. \\
+
+
+ In the third experiment, we trained the model using Bpemb \cite{heinzerling-strube-2018-bpemb} Telugu subword embeddings. In this case, we first tokenized the input and output text using subwords or byte pair encoding. The subword embeddings have a similar format as that of FastText embeddings. We have trained up to 2000 steps and the results obtained are shown in the table \ref{table:7}.
+
+
+\begin{table}[h!]
+
+\centering
+ \setlength{\tabcolsep}{1em}
+
+ \begin{tabular}{|l|l|}
+
+\hline
+\textbf{Parameter}\dev यह एक टेस्ट है।\textbf{Value}\\
+\hline
+\dev यह एक टेस्ट है।\\
+\dev यह एक टेस्ट है।\\
+\dev यह एक टेस्ट है।\\
+\dev यह एक टेस्ट है।\\
+\dev यह एक टेस्ट है।\\
+\dev यह एक टेस्ट है।\\
+\dev यह एक टेस्ट है।\\
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।\\
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।\\
+\dev यह एक टेस्ट है।\\
+\dev यह एक टेस्ट है।\\
+\hline
+ \end{tabular}
+
+\caption{Configuration of Transformer Model}
+\label{table:8}
+\end{table}
+
+
+
+%Refer Results in table \ref{table:8}
+
+%\subsection{Results:} \la
+
+
+
+\section{Conclusion and Future work}\label{Conclusion and Future work:}
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+\dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है। \dev यह एक टेस्ट है।
+
+
+% \section*{Acknowledgements}
+
+
+% This document has been adapted
+
+% by Steven Bethard, Ryan Cotterell and Rui Yan
+
+% from the instructions for earlier ACL and NAACL proceedings, including those for 
+
+% ACL 2019 by Douwe Kiela and Ivan Vuli\'{c},
+
+% NAACL 2019 by Stephanie Lukin and Alla Roskovskaya, 
+
+% ACL 2018 by Shay Cohen, Kevin Gimpel, and Wei Lu, 
+
+% NAACL 2018 by Margaret Mitchell and Stephanie Lukin,
+
+% Bib\TeX{} suggestions for (NA)ACL 2017/2018 from Jason Eisner,
+
+% ACL 2017 by Dan Gildea and Min-Yen Kan, 
+
+% NAACL 2017 by Margaret Mitchell, 
+
+% ACL 2012 by Maggie Li and Michael White, 
+
+% ACL 2010 by Jing-Shin Chang and Philipp Koehn, 
+
+% ACL 2008 by Johanna D. Moore, Simone Teufel, James Allan, and Sadaoki Furui, 
+
+% ACL 2005 by Hwee Tou Ng and Kemal Oflazer, 
+
+% ACL 2002 by Eugene Charniak and Dekang Lin, 
+
+% and earlier ACL and EACL formats written by several people, including
+
+% John Chen, Henry S. Thompson and Donald Walker.
+
+% Additional elements were taken from the formatting instructions of the \emph{International Joint Conference on Artificial Intelligence} and the \emph{Conference on Computer Vision and Pattern Recognition}.
+
+
+% Entries for the entire Anthology, followed by custom entries
+
+\bibliography{anthology,custom}
+
+
+% \appendix
+
+
+% \section{Example Appendix}
+
+% \label{sec:appendix}
+
+
+% This is an appendix.
+
+
+\end{document}
+

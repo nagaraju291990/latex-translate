@@ -1,67 +1,100 @@
-import re
+# from pylatexenc.latexwalker import LatexWalker, LatexNode
+from pylatexenc.latexwalker import LatexWalker, LatexGroupNode, LatexMacroNode, LatexCharsNode, LatexEnvironmentNode, LatexMathNode, LatexCommentNode
+
 import json
 import requests
 import logger as log
+import re
+
 # SSMT Translate API
 url = "https://ssmt.iiit.ac.in/onemt"
 headers = {
-	'Content-Type': 'application/json',
-	'Accept': 'application/json'
+    'Content-Type': 'application/json',
+    'Accept': 'application/json'
 }
 def call_mt(text, source_language='eng', target_language='hin'):
-	data = {'text': text, 'source_language':source_language, 'target_language':target_language}
-	r = requests.post(url, headers=headers, json=data)
-	output = json.loads(r.text)['data']
-	output = re.sub(r'</p>'	, '', output)
-	return output
+    # return "यह एक टेस्ट है।" #+ " ".join(text.split()[0:3])
+    data = {'text': text, 'source_language':source_language, 'target_language':target_language}
+    r = requests.post(url, headers=headers, json=data)
+    output = json.loads(r.text)['data']
+    output = re.sub(r'</p>'	, '', output)
+    return output
+def call_mt2(text, src="en", dest="hi"):
+    """
+    Dummy translation function to simulate translation.
+    Replace this function with an actual machine translation API call if needed.
+    """
+    # print(f"Translating: {text}")
+    # return "यह एक टेस्ट है।\n" #+ " ".join(text.split()[0:3])
+    return f"(|{dest}) {text} {dest}|"
 
-def translate_latex(input_file, output_file):
-    # Read the LaTeX file
-    with open(input_file, 'r', encoding='utf-8') as file:
-        latex_content = file.read()
+def process_latex_content(latex_content):
+    walker = LatexWalker(latex_content)
+    nodes, _, _ = walker.get_latex_nodes()
+    # print(nodes)
+    return process_nodes(nodes)
 
-    # Regular expression to match LaTeX commands and environments
-    latex_command_pattern = r'\\[a-zA-Z]+\{[^}]*\}|\$[^$]*\$|\\[a-zA-Z]+'
-    
-    # Function to extract and translate the content inside LaTeX commands
-    def translate_text(text):
-        # Split the text into sentences for translation
-        sentences = re.split(r'([.!?])', text)  # Split by punctuation marks
+def process_nodes(nodes):
+    translated_content = []
 
-        translated_sentences = []
-        for sentence in sentences:
-            sentence = sentence.strip()
-            print(sentence)
-            if sentence:
-                # Translate each sentence
-                translated = call_mt(sentence)
-                translated_sentences.append(translated + sentences[sentences.index(sentence) + 1] if sentences.index(sentence) + 1 < len(sentences) else '')
+    for node in nodes:
+        print(f"Node type: {(node)}")
+        if isinstance(node, LatexCommentNode):
+            # Handle LaTeX comments
+            translated_content.append(f"%{node.comment}")
+        elif isinstance(node, LatexMacroNode):
+            print(f"Node LatexMacroNode type:|{(node)}|")
+            # print(f"Node Verbatim type: {(node.latex_verbatim())}")
+            if node.macroname == "textbf" or node.macroname == "textit" or node.macroname == "texttt" or node.macroname == "title" or node.macroname == "author":
+                for arg in node.nodeargd.argnlist:
+                    if isinstance(arg, LatexGroupNode):
+                        for subnode in arg.nodelist:
+                           if isinstance(subnode, LatexCharsNode):
+                            #    print(f"  Characters in argument: {subnode.chars}")
+                               if(subnode.chars.strip()):
+                                   translated_text = call_mt(subnode.chars.strip())
+                                   translated_content.append(f"\{node.macroname}" + "{" + translated_text.strip() + "}")
+                               else:
+                                   translated_content.append(subnode.chars)
+            else:                
+                translated_content.append(node.latex_verbatim().strip())
+        elif isinstance(node, LatexEnvironmentNode):
+            # Handle LaTeX environments
+            # print(f"Node LatexEnvironmentNode type:|{(node)}|")
+            
+            env_content = process_nodes(node.nodelist)
+            translated_content.append(f"\\begin{{{node.environmentname}}}" + "".join(env_content) + f"\\end{{{node.environmentname}}}")
+        elif isinstance(node, LatexCharsNode):
+            # Handle text nodes
+            # print(f"Node Text type: {(node)}")
+            
+            if(node.chars.strip()):
+                translated_text = call_mt(node.chars.strip())
+                translated_content.append(translated_text)
             else:
-                translated_sentences.append(sentence)
+                translated_content.append(node.chars)
+                
+        elif isinstance(node, LatexGroupNode):
+            # Handle grouped content
+            # print(f"Node LatexGroupNode type:|{(node)}|")
+            
+            group_content = process_nodes(node.nodelist)
+            translated_content.append("{" + "".join(group_content) + "}")
+        else:
+            # Handle other node types
+            # print(f"Node Other nodes type:|{(node)}|")
+            
+            translated_content.append(node.latex_verbatim())
 
-        return ''.join(translated_sentences)
+    return translated_content
 
-    # Find LaTeX commands and their content
-    latex_commands = re.findall(latex_command_pattern, latex_content)
+def translate_latex_file(input_file, output_file):
+    with open(input_file, 'r', encoding='utf-8') as infile, open(output_file, 'w', encoding='utf-8') as outfile:
+        latex_content = infile.read()
+        translated_content = process_latex_content(latex_content)
+        outfile.write("\n".join(translated_content))
 
-    # Split the LaTeX content into text and LaTeX commands
-    parts = re.split(latex_command_pattern, latex_content)
-
-    # Translate the regular text parts
-    translated_parts = [translate_text(part) if i % 2 == 0 else part for i, part in enumerate(parts)]
-
-    # Reconstruct the LaTeX content with translated text and preserved commands
-    translated_latex_content = ''
-    for i, part in enumerate(translated_parts):
-        translated_latex_content += part
-        if i < len(latex_commands):
-            translated_latex_content += latex_commands[i]
-
-    # Write the translated content to a new LaTeX file
-    with open(output_file, 'w', encoding='utf-8') as file:
-        file.write(translated_latex_content)
-
-    print(f"Translation completed. Output saved in {output_file}")
-
-# Example usage
-translate_latex('test.tex', 'output_hindi.tex')
+# Usage
+input_latex_file = 'test1.tex'
+output_latex_file = 'output_translated.tex'
+translate_latex_file(input_latex_file, output_latex_file)

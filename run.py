@@ -12,6 +12,7 @@ headers = {
 logger = log.setup_logger('format.log')
 
 def call_mt(text, source_language='eng', target_language='hin'):
+	return "यह एक टेस्ट है।" #+ " ".join(text.split()[0:3])
 	data = {'text': text, 'source_language':source_language, 'target_language':target_language}
 	r = requests.post(url, headers=headers, json=data)
 	output = json.loads(r.text)['data']

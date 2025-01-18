@@ -11,7 +11,7 @@ headers = {
 	'Accept': 'application/json'
 }
 def call_mt(text, source_language='eng', target_language='hin'):
-	return "यह एक टेस्ट है।" + " ".join(text.split()[0:3])
+	return "यह एक टेस्ट है।" #+ " ".join(text.split()[0:3])
 	data = {'text': text, 'source_language':source_language, 'target_language':target_language}
 	r = requests.post(url, headers=headers, json=data)
 	output = json.loads(r.text)['data']
@@ -23,7 +23,8 @@ def translate_latex(input_file, output_file):
         lines = file.readlines()
 
 	# List of LaTeX commands to ignore
-    ignored_commands = ["\\usepackage", "\\documentclass",  "\\begin", "\\end", "\\setlength", "\\titlebox", "\\hyphenpenalty", "\\newfontfamily", "\\author", "\\ref", "\\tabular"]
+    # ignored_commands = ["\\usepackage", "\\documentclass",  "\\begin", "\\end", "\\setlength", "\\titlebox", "\\hyphenpenalty", "\\newfontfamily", "\\author", "\\ref", "\\tabular", "\\&", "\\hline", "\\multicolumn", "\\caption", "\\label", "\\textbf", "\\textit", "\\texttt", "\\textsc", "\\textsf", "\\textmd", "\\textup", "\\textsl", "\\textnormal", "\\text", "\\emph", "\\underline", "\\footnote", "\\footnotemark", "\\footnotetext", "\\footcite", "\\cite", "\\citep", "\\citet", "\\citeauthor", "\\citeyear", "\\citeyearpar", "\\citealt", "\\citealp", "\\citep", "\\citep*", "\\citet", "\\citet*", "\\citeauthor", "\\citeauthor*", "\\citeyear", "\\citeyear*", "\\citeyearpar", "\\citeyearpar*", "\\citealt", "\\citealt", "\\bibliography"]
+    ignored_commands = ["\\usepackage", "\\documentclass",  "\\begin", "\\end", "\\setlength", "\\titlebox", "\\hyphenpenalty", "\\newfontfamily", "\\author", "\\ref", "\\tabular", "\\&",  "\\cite", "\\citep", "\\citet", "\\citeauthor", "\\citeyear", "\\citeyearpar", "\\citealt", "\\citealp", "\\citep", "\\citep*", "\\citet", "\\citet*", "\\citeauthor", "\\citeauthor*", "\\citeyear", "\\citeyear*", "\\citeyearpar", "\\citeyearpar*", "\\citealt", "\\citealt", "\\bibliography"]
     escaped_commands = [re.escape(cmd) for cmd in ignored_commands]
     command_regex = re.compile(r'|'.join(escaped_commands))
     translated_lines = []
@@ -32,7 +33,7 @@ def translate_latex(input_file, output_file):
     count = 0
     for line in lines:
         # line = line.strip(' \t')
-        # print(line)
+        print(line)
         if(re.search(r'\\begin{document}', line)):
             flag = 1
         if(re.search(r'\\title', line)):
@@ -48,15 +49,20 @@ def translate_latex(input_file, output_file):
             comment = '%' + comment  # Preserve the comment part
         else:
             comment = ''
-        
+        # Check if the line contains any ignored command
+        if any(re.search(r'' + re.escape(cmd), line) for cmd in ignored_commands):
+            # Skip the line entirely if it matches an ignored command
+            translated_lines.append(line + comment + '\n')
+            continue
 
         # Separate LaTeX commands from text
         def translate_match(match):
+            print(f"Iam2{match}")
             command = match.group(1) or ''  # LaTeX command or empty
             text = match.group(2)           # Text to be translated
             
             if any(command.startswith(ignored) for ignored in ignored_commands):
-                print("Matched:",command)
+                print(f"%|{command}|{text}")
                 # Ignore translation for specific LaTeX commands
                 return f"{command}"
         
@@ -66,9 +72,10 @@ def translate_latex(input_file, output_file):
                 translated_sentences = []
 
                 for sentence in sentences:
+                    print(f"Iam|{command}|{text}")
                     print(sentence)
                     if sentence.strip():
-                        translated_sentences.append(f"\\dev{{{call_mt(sentence.strip())}}}")
+                        translated_sentences.append(f"\\dev {call_mt(sentence.strip())}")
 
                 # Recombine translated sentences
                 translated_text = ' '.join(translated_sentences)
@@ -76,17 +83,14 @@ def translate_latex(input_file, output_file):
             # elif command:
             #     # Check if the command has text arguments to be translated
             #     text_args_pattern = r'\{([^\}]*)\}'
-            #     translated_command = re.sub(text_args_pattern, lambda m: f"{{\\dev{{{call_mt(m.group(1).strip())}}}}}", command)
+            #     translated_command = re.sub(text_args_pattern, lambda m: f"{{\\dev {call_mt(m.group(1).strip())}}}", command)
             #     return translated_command
             else:
                 return command
-        # Regex to find LaTeX commands with optional text
-        # if(command_regex.search(line)):
-        #         # Ignore translation for specific LaTeX commands
-        #     translated_line = line
-        # else :
+
         pattern = r'(\\[a-zA-Z]+(?:\[[^\]]*\])?(?:\{[^\}]*\})?)|([^%\\]+)'
         translated_line = re.sub(pattern, translate_match, line)
+        translated_line = re.sub(r'\&', r'\\&', translated_line)
 
         # Append the comment back
         translated_lines.append(translated_line + comment + '\n')

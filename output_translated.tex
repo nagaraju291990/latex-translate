@@ -1,0 +1,179 @@
+% This must be in the first 5 lines to tell arXiv to use pdfLaTeX, which is strongly recommended.
+%\pdfoutput=1
+% In particular, the hyperref package requires pdfLaTeX in order to break URLs across lines.
+
+
+
+
+\documentclass[11pt]{article}
+
+
+\usepackage{graphicx}
+
+
+
+
+% Remove the "review" option to generate the final version.
+\usepackage[review]{acl}
+
+
+\usepackage{booktabs}
+
+
+% Standard package includes
+\usepackage{times}
+
+
+\usepackage{tablefootnote}
+
+
+\hyphenpenalty
+=1050
+%increase value to decrease hyphenated words
+\usepackage{latexsym}
+
+
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+
+
+ 
+
+\usepackage{multirow}
+
+
+
+\usepackage{gb4e}
+
+
+\noautomath
+\usepackage{leipzig}
+
+
+\makeglossaries
+\usepackage{linguex}
+
+
+\usepackage{tabularx}
+
+
+\usepackage{babel}
+
+
+\usepackage[T1]{fontenc}
+
+
+% For Vietnamese characters
+% \usepackage[T5]{fontenc}
+% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
+
+
+
+% This assumes your files are encoded as UTF8
+\usepackage[utf8]{inputenc}
+
+
+\setlength\titlebox{5cm}
+
+
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
+\usepackage{microtype}
+
+
+
+% This is also not strictly necessary, and may be commented out.
+% However, it will improve the aesthetics of text in
+% the typewriter font.
+\usepackage{inconsolata}
+
+
+
+% If the title and author information does not fit in the area allocated, uncomment the following
+%
+%\setlength\titlebox{<dim>}
+%
+% and set <dim> to something 5cm or larger.
+
+
+
+\title{तेलुगु के लिए एक ट्रांसफार्मर आधारित संधी स्प्लिटर}
+
+
+
+% Author information can be set in various styles:
+% For several authors from the same institution:
+% \author{Author 1 \and ... \and Author n \\
+%         Address line \\ ... \\ Address line}
+% if the names do not fit well on one line use
+%         Author 1 \\ {\bf Author 2} \\ ... \\ {\bf Author n} \\
+% For authors from different institutions:
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \And  ... \And
+%         Author n \\ Address line \\ ... \\ Address line}
+% To start a separate ``row'' of authors use \AND, as in
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \AND
+%         Author 2 \\ Address line \\ ... \\ Address line \And
+%         Author 3 \\ Address line \\ ... \\ Address line}
+
+
+
+\author{प्रथम लेखक}
+\author{संबद्धता/पता लाइन 1}
+\author{संबद्धता/पता लाइन 2}
+\author{संबद्धता/पता लाइन 3}
+
+  
+ 
+\author{दूसरा लेखक}
+\author{संबद्धता/पता लाइन 1}
+\author{संबद्धता/पता लाइन 2}
+\author{संबद्धता/पता लाइन 3}
+
+  
+ 
+
+
+
+\begin{document}
+\maketitle\begin{abstract}
+% Why Sandhi Split?% External Sandhi, esp. composite wordforms with different linguistic roles.संधि विभाजन की प्रक्रिया किसी भी प्राकृतिक भाषा प्रसंस्करण (एनएलपी) अनुप्रयोग के लिए एक प्राथमिक और आवश्यक कदम का गठन करती है, विशेष रूप से समग्र आकृति विज्ञान की विशेषता वाली भाषाओं के संदर्भ में।  रूपात्मक विश्लेषण एक आवश्यक कार्य है जिसमें एक शब्द बनाने वाले मॉर्फिम की पहचान करना शामिल है, और संधी विभाजन इस प्रक्रिया का एक प्रमुख हिस्सा है।  यह पेपर मुख्य रूप से मिश्रित के संदर्भ में बाहरी संधि के साथ शब्दों को तोड़ने के उदाहरणों की पहचान करने पर केंद्रित है जो गैर-यौगिक शब्द हैं।<p>इस पेपर में, हम एक वाक्य में संधि विभाजन को एक seq2seq कार्य के रूप में मान रहे हैं।  हमारे प्रयोगों में, हमने पूर्व-प्रशिक्षित तेलुगु शब्द एम्बेडिंग के साथ एक ट्रांसफार्मर मॉडल का उपयोग किया है।  वर्ड एम्बेडिंग भाषा में शब्द विशेषताओं की बेहतर समझ के साथ मशीन लर्निंग मॉडल प्रदान करती है।  हम पाते हैं कि वर्ड एम्बेडिंग के साथ प्रशिक्षित मॉडल उस मॉडल से बेहतर प्रदर्शन करता है जो किसी भी वर्ड एम्बेडिंग के साथ प्रशिक्षित नहीं है।\end{abstract}
+
+\section{Introduction}संधि, भाषाविज्ञान में, एक ऐसी प्रक्रिया है जिसमें दो या दो से अधिक रूप या शब्द रूप एक जटिल शब्द बनाने के लिए एकजुट होते हैं।  इसमें शब्द सीमाओं पर ध्वनियों का परिवर्तन शामिल है जब दो शब्दों को एक नया शब्द बनाने के लिए जोड़ा जाता है।  संधि, जैसा कि संस्कृत से लिया गया है, का अर्थ है 'एक साथ जुड़ें'।  यह प्राकृतिक ध्वन्यात्मक परिवर्तनों को संदर्भित करता है जो तब होते हैं जब दो या दो से अधिक शब्द जुड़े होते हैं।  ये परिवर्तन अक्सर किसी विशेष भाषा के ध्वन्यात्मक नियमों द्वारा निर्देशित होते हैं।  इन घटनाओं में ध्वनियों (ध्वनि की इकाइयों) का विलय, ध्वनियों को छोड़ना और सुचारू शब्द संक्रमण की सुविधा के लिए ध्वनियों को जोड़ना शामिल हो सकता है।  संधि को दो तरह से समझा जा सकता है।<p>आंतरिक संधि शब्द-निर्माण प्रक्रियाओं में शब्दों के भीतर (आंतरिक रूप से) होने वाले विभिन्न प्रकार के ध्वनि परिवर्तनों को संदर्भित करती है, जैसे कि विभक्ति और व्युत्पत्ति, जबकि बाहरी संधि ध्वनि परिवर्तनों को संदर्भित करती है जो दो या अधिक पूर्ण रूप से गठित शब्द सीमाओं (बाहरी रूप से) के बीच होते हैं।  हमारे अध्ययन में यौगिक शब्दों को एकल टोकन माना जाता है और उन्हें विभाजित नहीं किया जा सकता क्योंकि वे संयोजन पर नया शाब्दिक अर्थ प्राप्त करते हैं।  मिश्रित शब्द जो बाहरी संधि में गैर-यौगिक शब्द हैं, संयोजन पर नए अर्थ प्राप्त नहीं करते हैं, इन शब्द रूपों को दो अलग-अलग टोकन माना जाता है और हम इन्हें अपने मॉडल में विभाजित बिंदु मानते हैं।  संधि के प्रकारों की विस्तृत व्याख्या अनुभाग में दी गई है\ref{Types of Sandhi}.\\मिश्रित शब्दों को विभाजित करने पर यह स्पष्ट अध्ययन आवश्यक है क्योंकि इसके लिए रूपात्मक अंतर, वाक्यात्मक विविधताओं और शब्दार्थ स्पष्टता की गहरी समझ की आवश्यकता होती है।% as explained in section \ref{Need for Sandhi Splitting}. मिश्रित शब्द आमतौर पर प्रत्यय और उनकी व्याकरणिक विशेषताओं सहित विभिन्न जड़ों के साथ कई शब्द रूपों के साथ बनते हैं। रूपात्मक अंतरों के साथ-साथ वे विभिन्न वाक्यात्मक संबंधों को प्रदर्शित करते हैं जो समग्र वाक्य संरचना और अर्थ को प्रभावित करते हैं। वे कई शाब्दिक इंद्रियों को भी ले जा सकते हैं, और उन्हें घटक भागों में विभाजित करना समग्र संदर्भ में उनके व्यक्तिगत योगदान को स्पष्ट करता है। ये भाषाई पहलू परस्पर जुड़े हुए हैं और भाषा की जटिलता को समझने के लिए आवश्यक हैं।% <Improvement>% One/two- What kind of Sandhi we deal with?%  -- Composite words: Compounds and non-compounds%  -- Composite words which are non-compounds% Why do we need to split? Linguistic roles% NLP downstream tasks
+
+
+\section{Sandhi in Telugu}तेलुगु एक समग्र भाषा है क्योंकि यह विभिन्न मॉर्फिम (सार्थक शब्द इकाइयों) को मूल या आधार शब्द के प्रत्यय के रूप में जोड़कर शब्द बनाती है।\cite{krishnamurti1985grammar}ये मॉर्फिम व्याकरणिक जानकारी जैसे लिंग, संख्या, व्यक्ति, केस मार्कर, काल, पहलू, मनोदशा और बहुत कुछ व्यक्त कर सकते हैं।  तेलुगु संज्ञाओं को मामले और संख्या को इंगित करने के लिए अत्यधिक प्रभावित किया जा सकता है।  तेलुगु क्रियाएं भी समृद्ध रूप से प्रभावित होती हैं, जिसमें तनाव, पहलू, मनोदशा, लिंग, व्यक्ति और संख्या के लिए व्यापक संयुग्मन पैटर्न होते हैं।  तेलुगु में, ऐसे संदर्भ हैं जहां दो/अधिक व्याकरणिक रूप से गठित शब्द रूपों को एक साथ जोड़ा जा सकता है।  हम उन्हें समग्र शब्दों या गैर-यौगिकों के रूप में संदर्भित करते हैं क्योंकि उन्हें संसाधित करने से पहले उन्हें विभाजित किया जाना चाहिए।  इन विभाजित शब्दों को टोकन माना जाता है।\\शेष पेपर निम्नानुसार व्यवस्थित किया गया हैः\ref{Related Work}मौजूदा दृष्टिकोणों की समीक्षा और तुलना पर चर्चा करता है।  अनुभागों\ref{Sandhi Splitting}और\ref{Types of Sandhi}संधि विभाजन और संधि के प्रकारों की व्याख्या करें।  अनुभाग\ref{Rules for Sandhi Splitting}संधि विभाजन के नियमों की व्याख्या करता है।  अनुभाग\ref{Implementation}अनुभाग के साथ समाप्त होने वाले दृष्टिकोणों के प्रयोग और मूल्यांकन के अवलोकन पर चर्चा करता है\ref{Conclusion and Future work:}निष्कर्ष और भविष्य के काम के साथ।\section{Related Work} \label{Related Work}तेलुगु और अन्य भारतीय भाषाओं में संधी विभाजन पर कुछ शोध किए गए हैं।  हालांकि, इस शोध का अधिकांश हिस्सा आंतरिक संधि घटना पर केंद्रित है।  दूसरी ओर, हमारा अध्ययन उन मामलों में बाहरी संधि शब्दों के विभाजन को संबोधित करता है जहां दो या दो से अधिक पूरी तरह से गठित समग्र शब्द संयुक्त होते हैं।\\ %This process is essential to enable further downstream analysis.एक नियम-आधारित संधि स्प्लिटर तेलुगु के लिए रूपात्मक विश्लेषक और वर्तनी जाँचक उपकरण के हिस्से के रूप में बनाया गया है।\cite{Rao2012}लगभग 250 विभाजित नियम हाथ से तैयार किए गए हैं और सटीकता लगभग 95 है\%जब नए शब्द की बात आती है जो नियम का हिस्सा नहीं है, तो इस दृष्टिकोण में विभाजित नहीं होता है।<p>कागज में\cite{kuncham2015statistical}लेखकों ने तेलुगु और मलयालम भाषाओं में संधि विभाजन करने के लिए एक सांख्यिकीय विधि का उपयोग किया है।  परीक्षण परिणाम 89.07 की सटीकता का संकेत देते हैं\%तेलुगु और 90.50 के लिए\%मलयालम के लिए, दृष्टिकोण की प्रभावशीलता का प्रदर्शन।  इस पद्धति में दो मुख्य घटक शामिल हैंः विभाजन और शब्द उत्पादन, दोनों सशर्त यादृच्छिक क्षेत्रों (सीआरएफ) का उपयोग एक प्रमुख उपकरण के रूप में करते हैं।\cite{devadath2014sandhi}अपने काम में, उन्होंने एक संकर विधि तैयार की जो बाहरी संधि के संदर्भ में शब्दों को एक साथ जोड़ने पर होने वाले ध्वन्यात्मक परिवर्तनों का लाभ उठाती है।  यह दृष्टिकोण पूर्वनिर्धारित चरित्र-स्तर के भाषाई नियमों के अनुप्रयोग के साथ विभाजित बिंदुओं की सांख्यिकीय पहचान को जोड़ता है।  नतीजतन, उनकी प्रणाली वर्तमान में 91.1 की सटीकता दर प्राप्त करती है\%द्वारा अध्ययन में\cite{devadath2016significance}लेखकों ने बाहरी संधि के संदर्भ में तेलुगु ट्रीबैंकिंग से संबंधित मुद्दों को संबोधित किया है। तेलुगु वाक्यों की वाक्यात्मक टिप्पणी में बाहरी संधि द्वारा उत्पन्न चुनौतियों की व्याख्या की। ट्रीबैंक में किए गए सुधारों को अनुभवजन्य रूप से मान्य करने के लिए सांख्यिकीय पार्सर का उपयोग करके उनका प्रयोग जिसमें कहा गया है कि एक ही प्रकार की बाहरी संधि का पृथक्करण भी समग्र पार्सिंग सटीकता को काफी बढ़ाता है।% These works are more similar to our study as the method of implementation of sandhi splitting is on composite words, though there is no explicit explanation of sandhi splitting externally and internally has been made.  \\द्वारा की गई स्टडी\cite{vempaty2011automatic}एक ऐसी विधि पेश की जो तेलुगु में यौगिक शब्दों के भीतर संभावित शब्दों की पहचान करने के लिए परिमित अवस्था ऑटोमेटा को नियोजित करती है।  यह आधार शब्दों के अक्षरों का उपयोग करके बनाया गया है, जो यौगिक संरचनाओं के भीतर उम्मीदवार शब्दों की मान्यता को सक्षम बनाता है।  द्वारा किए गए एक अध्ययन में\cite{Nair2011DevelopmentOA}, उन्होंने परिमित अवस्था ऑटोमेटा के कई स्तरों को नियोजित करके मलयालम यौगिक शब्दों को मॉर्फिम की एक श्रृंखला में तोड़ने के उद्देश्य से एक एल्गोरिथ्म तैयार किया।  कागज में\cite{shree2016novel}उन्होंने कन्नड़ भाषा में आंतरिक संधि विभाजन तकनीक के लिए एक दृष्टिकोण अपनाया है।  द्वारा कार्य में\cite{gupta2009implementation}लेखकों ने हिंदी शब्दों पर संधि-विच का संचालन किया और अपने नियम-आधारित एल्गोरिदम के माध्यम से 200 से अधिक शब्दों के डेटासेट का उपयोग करके अपने सॉफ्टवेयर का मूल्यांकन किया।%Tokenization is converting a text into a sequence of tokens (words, punctuation marks, etc.) and identifying sentence boundaries. A token may consist of any words, punctuation marks, symbols, numbers, acronyms, abbreviated characters with periods (e.g. Prof., Dr., Mr., etc.), etc. \\\section{Sandhi Splitting} \label{Sandhi Splitting}संधि विभाजन किसी दिए गए समग्र शब्द को उसके घटक शब्द रूपों में विभाजित करने की प्रक्रिया है।\footnote{the first wordform is termed as W1, the second wordform as W2, and subsequent words are termed W3... Wn.}संधि विभाजन का कार्य तेलुगु जैसी समग्र भाषाओं में जटिल हो जाता है क्योंकि टोकनाइजेशन के माध्यम से प्राप्त टोकन में उनके भीतर एक से अधिक रूपात्मक शब्द हो सकते हैं।  तो, इन टोकन को एक अलग स्तर पर विभाजन की आवश्यकता होती है।  सांधी विभाजन टोकनाइजेशन चरण के हिस्से के रूप में किया जाना चाहिए, क्योंकि समग्र शब्द टोकन के संलयन का कारण बनते हैं।  सांधी विभाजन में शामिल होने से पहले टोकनाइजेशन प्रारंभिक चरण के रूप में कार्य करता है।  यह अनुक्रमिक दृष्टिकोण यह सुनिश्चित करता है कि पाठ उचित रूप से संरचित और विश्लेषण किया गया है, इस प्रकार जटिल रूपात्मक प्रक्रियाओं की गहरी समझ की सुविधा प्रदान करता है।\section{Types of Sandhi} \label{Types of Sandhi}तेलुगु में संधि को दो तरीकों से महसूस किया जाता हैः आंतरिक संधि और बाहरी संधि।<p>आंतरिक संधि और बाह्य संधि की विस्तृत व्याख्या यहाँ दी गई हैः\subsection{Internal Sandhi} \label{sec:Internal Sandhi}आंतरिक संधि, के रूप में भी जाना जाता है\textit{अंतार}संधि, ध्वन्यात्मक परिवर्तनों को संदर्भित करता है जो एक ही शब्द के भीतर होते हैं, आमतौर पर विभक्ति और व्युत्पत्ति जैसी रूपात्मक प्रक्रियाओं के कारण।\subsubsection{Inflections:}इन्फ्लेक्टेड शब्द आधार शब्द हैं जो विभिन्न अर्थों को व्यक्त करने के लिए व्याकरणिक परिवर्तनों से गुजरते हैं, जैसे क्रिया संयुग्मन, संज्ञा बहुवचन, पूर्वसर्ग या पोस्टपोजिशन, और केस मार्कर को इन्फ्लेक्शनल मार्कर माना जाता है।  सारणी\ref{table:1}तेलुगु में विभक्ति प्रत्यय की व्याख्या करता है।\section{Need for Sandhi Splitting} \label{Need for Sandhi Splitting}मिश्रित शब्दों के संधि विभाजन पर यह स्पष्ट ध्यान कई प्रमुख कारणों से आवश्यक हैः\begin{enumerate}
+    \item\textbf{रूपात्मक भेद:}मिश्रित शब्दों में अक्सर दो या दो से अधिक पूरी तरह से गठित शब्द रूप होते हैं, जिनमें से प्रत्येक में अलग-अलग जड़ें और संबंधित व्याकरणिक विशेषताएं होती हैं। ये रूपात्मक अंतर शब्द की संरचना और अर्थ को समझने के लिए महत्वपूर्ण हैं। भाषा इन शब्द रूपों को विभाजित करके अपनी रूपात्मक संरचना में स्पष्टता बनाए रखती है।% \textbf{Examples:} \\%     \textit{iMtiki} + \textit{oVccAdu} = \textit{IMtikoVccAdu}  \\% home + come-PST.SG.3.M  
+
+    \item\textbf{वाक्यविन्यास भिन्नताएं:}मिश्रित शब्दों में, घटक शब्द रूप विभिन्न वाक्यात्मक संबंधों को प्रदर्शित कर सकते हैं। ये संबंध समग्र वाक्य संरचना और अर्थ को समझने में मदद करते हैं। इन शब्द रूपों को विभाजित करने से वाक्यात्मक संबंधों को स्पष्ट करने में मदद मिलती है और यह सुनिश्चित होता है कि वाक्य अपने इच्छित वाक्यविन्यास को बनाए रखे।%     \textbf{Examples:} \\%     \textit{vaccAnu} + \textit{annAdu} = \textit{vaccAnannAdu}  \\%     \textit{awanu} + \textit{oVccAdu} + \textit{emo} = \textit{awanoVccAdemo}    \\% `he + come-PST.SG.3.M + emo-ADV\\% come-PST.SG.3 + say-PST.SG.3.M  \item\textbf{शब्दार्थ की स्पष्टता:}मिश्रित शब्द अलग-अलग घटकों के रूप में जांच किए जाने पर कई, अलग-अलग शाब्दिक इंद्रियों को व्यक्त कर सकते हैं। उन्हें उनके घटक भागों में विभाजित करने से व्यक्तिगत शाब्दिक अर्थों की स्पष्ट समझ संभव हो जाती है जो वे समग्र संदर्भ में योगदान करते हैं। कई जड़ों और व्याकरणिक विशेषताओं के संयोजन से अक्सर सूक्ष्म और संदर्भ-विशिष्ट अर्थ होते हैं। संधि नियम इन शब्दार्थिक बारीकियों को संरक्षित करने और प्रकट करने में मदद करते हैं, यह सुनिश्चित करते हुए कि इच्छित संदेश सटीक रूप से संप्रेषित किया गया है।\end{enumerate}
+
+\section{Rules for Sandhi Splitting} \label{Rules for Sandhi Splitting}संधि नियम हमें समग्र शब्दों की जटिलताओं को सुलझाने की अनुमति देते हैं, जिससे भाषा विश्लेषण और व्याख्या में उनकी संरचना, वाक्यविन्यास और अर्थ की गहरी समझ होती है।  संधि के लिए ये नियम प्रमुख और लघु श्रेणियों के बीच अंतर के आधार पर बनाए गए हैं।  तेलुगु में प्रमुख श्रेणियां, जैसे संज्ञा (एन), क्रिया (वी), सर्वनाम (पीआर), विशेषण (जेजे), और संख्या शब्द, में विभक्ति और व्युत्पन्न प्रत्यय लेने की क्षमता होती है और अक्सर एक वाक्य में मुख्य अर्थ होता है।  तेलुगु में छोटी श्रेणियां, जिनमें क्वांटिफायर (qt), कण (rp), उद्धरण (ut), इंटेंसिफायर (intf), निषेध (neg), आदि शामिल हैं, को अक्सर बंद-वर्ग के शब्दों के रूप में माना जाता है, और वे अपने रूप में अधिक स्थिर होते हैं और आसानी से इन्फ्लेक्शन या कोई व्युत्पन्न प्रत्यय नहीं लेते हैं।  हमने चार प्रमुख संदर्भों की पहचान की जिसमें शब्द रूप जुड़े हुए हैं जिन्हें विभाजित करने की आवश्यकता है।  संदर्भ इस प्रकार हैं:\\पहले प्रयोग में, हमने बिना किसी पूर्व-प्रशिक्षित शब्द एम्बेडिंग के बुनियादी ट्रांसफार्मर का उपयोग करके मॉडल को प्रशिक्षित किया।  मॉडल को 50,000 चरणों तक प्रशिक्षित किया जाता है।  चूंकि यह एक बुनियादी है और कम डेटा के कारण, परिणाम मध्यम हैं जैसा कि तालिका में दिखाया गया है\ref{table:7}.\\दूसरे प्रयोग में, हमने फेसबुक के फास्टटेक्स्ट का उपयोग करके मॉडल को प्रशिक्षित किया\cite{bojanowski-etal-2017-enriching}तेलुगु शब्द embeddings हमने 3000 चरणों तक प्रशिक्षित किया है और प्राप्त परिणाम आशाजनक हैं, जिन्हें तालिका में देखा जा सकता है\ref{table:7}.\\तीसरे प्रयोग में, हमने bpemb का उपयोग करके मॉडल को प्रशिक्षित किया\cite{heinzerling-strube-2018-bpemb}तेलुगु उपशब्द एम्बेडिंग्स।  इस मामले में, हमने पहले सबवर्ड्स या बाइट पेयर एन्कोडिंग का उपयोग करके इनपुट और आउटपुट टेक्स्ट को टोकनाइज़ किया।  सबवर्ड एम्बेडिंग में फास्टटेक्स्ट एम्बेडिंग के समान प्रारूप होता है।  हमने 2000 चरणों तक प्रशिक्षित किया है और प्राप्त परिणाम तालिका में दिखाए गए हैं\ref{table:7}.\begin{table}
+ \centering\setlength{\tabcolsep}{1em}
+ \begin{tabular}
+ \hline\textbf{पैरामीटर} & \textbf{मूल्य}\\
+ \hlineउपशब्द एम्बेडिंग आकार&300\\एन्कोडर परतें&6\\डिकोडर परतें&6\\सिरों&8\\इनपुट अनुक्रम लंबाई&192\\आउटपुट अनुक्रम लंबाई&192\\फ़ीड आगे परत में नोड्स&2048\\ड्रॉपआउट दर&0.1\\ध्यान छोड़ने की दर&0.1\\बैच का आकार&4096\\अनुकूलक&आदम\\
+ \hline\end{tabular}
+ \caption{ट्रांसफार्मर मॉडल का विन्यास}
+ \label{table:8}
+\end{table}
+
+
+%Refer Results in table \ref{table:8}%\subsection{Results:} \la
+
+
+\section{Conclusion and Future work}  \label{Conclusion and Future work:}तेलुगु एक समग्र भाषा होने के कारण एनएलपी में डाउनस्ट्रीम अनुप्रयोगों के लिए बाहरी संधि विभाजन की आवश्यकता होती है।<p>परिणामों से, यह अनुमान लगाया जा सकता है कि प्रदर्शन में काफी सुधार होता है जब पूर्व-प्रशिक्षित एम्बेडिंग जैसे कि फास्टटेक्स्ट वर्ड एम्बेडिंग और bpemb सबवर्ड एम्बेडिंग का उपयोग किया जाता है।  भविष्य के प्रयोगों को पूर्व-प्रशिक्षित ट्रांसफार्मर मॉडल के साथ अधिक डेटा का उपयोग करके और बेहतर परिणाम प्राप्त करने के लिए बड़े भाषा मॉडल (llm) के साथ प्रयोग किया जा सकता है।% \section*{Acknowledgements}
+
+% This document has been adapted% by Steven Bethard, Ryan Cotterell and Rui Yan% from the instructions for earlier ACL and NAACL proceedings, including those for % ACL 2019 by Douwe Kiela and Ivan Vuli\'{c},% NAACL 2019 by Stephanie Lukin and Alla Roskovskaya, % ACL 2018 by Shay Cohen, Kevin Gimpel, and Wei Lu, % NAACL 2018 by Margaret Mitchell and Stephanie Lukin,% Bib\TeX{} suggestions for (NA)ACL 2017/2018 from Jason Eisner,% ACL 2017 by Dan Gildea and Min-Yen Kan, % NAACL 2017 by Margaret Mitchell, % ACL 2012 by Maggie Li and Michael White, % ACL 2010 by Jing-Shin Chang and Philipp Koehn, % ACL 2008 by Johanna D. Moore, Simone Teufel, James Allan, and Sadaoki Furui, % ACL 2005 by Hwee Tou Ng and Kemal Oflazer, % ACL 2002 by Eugene Charniak and Dekang Lin, % and earlier ACL and EACL formats written by several people, including% John Chen, Henry S. Thompson and Donald Walker.% Additional elements were taken from the formatting instructions of the \emph{International Joint Conference on Artificial Intelligence} and the \emph{Conference on Computer Vision and Pattern Recognition}.
+
+% Entries for the entire Anthology, followed by custom entries\bibliography{anthology,custom}
+
+% \appendix
+
+% \section{Example Appendix}% \label{sec:appendix}
+
+% This is an appendix.
+
+\end{document}
+
