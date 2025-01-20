@@ -13,7 +13,7 @@ headers = {
     'Content-Type': 'application/json',
     'Accept': 'application/json'
 }
-logger = log.setup_logger('parser.log')
+logger = log.setup_logger('parser_based.log')
 
 def call_mt(text, source_language='eng', target_language='hin'):
     # return "यह एक टेस्ट है।" #+ " ".join(text.split()[0:3])
