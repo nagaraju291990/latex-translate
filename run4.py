@@ -3,6 +3,7 @@ import re
 import json
 import requests
 import logger as log
+import sys
 
 # SSMT Translate API
 url = "https://ssmt.iiit.ac.in/onemt"
@@ -10,8 +11,10 @@ headers = {
     'Content-Type': 'application/json',
     'Accept': 'application/json'
 }
+logger = log.setup_logger('method1.log')
+
 def call_mt(text, source_language='eng', target_language='hin'):
-    return "यह एक टेस्ट है।" #+ " ".join(text.split()[0:3])
+    # return "यह एक टेस्ट है।" #+ " ".join(text.split()[0:3])
     data = {'text': text, 'source_language':source_language, 'target_language':target_language}
     r = requests.post(url, headers=headers, json=data)
     output = json.loads(r.text)['data']
@@ -33,7 +36,7 @@ def translate_latex(input_file, output_file):
     count = 0
     for line in lines:
         # line = line.strip(' \t')
-        print(line)
+        logger.info(line)
         if(re.search(r'\\begin{document}', line)):
             flag = 1
         if(re.search(r'\\title', line)):
@@ -57,11 +60,11 @@ def translate_latex(input_file, output_file):
 
         # Separate LaTeX commands from text
         def translate_match(match):
-            print(f"Iam2{match}")
+            logger.info(f"Iam2{match}")
             command = match.group(1) or ''  # LaTeX command or empty
             text = match.group(2)           # Text to be translated
 
-            print(f"LOLO|{command}|{text}")
+            logger.info(f"LOLO|{command}|{text}")
             
             if any(command.startswith(ignored) for ignored in ignored_commands):
                 # Ignore translation for specific LaTeX commands
@@ -72,8 +75,8 @@ def translate_latex(input_file, output_file):
                 translated_sentences = []
 
                 for sentence in sentences:
-                    print(f"Iam|{command}|{text}")
-                    print(sentence)
+                    logger.info(f"Iam|{command}|{text}")
+                    logger.info(sentence)
                     if sentence.strip():
                         translated_sentences.append(f"\\dev {call_mt(sentence.strip())}")
 
@@ -104,4 +107,6 @@ def translate_latex(input_file, output_file):
         file.writelines(translated_lines)
 
 # Example usage
-translate_latex('test1.tex', 'output.tex')
+inputfile = sys.argv[1]
+outfile = sys.argv[2]
+translate_latex(inputfile, outfile)

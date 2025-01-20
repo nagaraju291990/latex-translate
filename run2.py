@@ -5,6 +5,7 @@ import json
 import requests
 import logger as log
 import re
+import sys
 
 # SSMT Translate API
 url = "https://ssmt.iiit.ac.in/onemt"
@@ -12,6 +13,8 @@ headers = {
     'Content-Type': 'application/json',
     'Accept': 'application/json'
 }
+logger = log.setup_logger('parser.log')
+
 def call_mt(text, source_language='eng', target_language='hin'):
     # return "यह एक टेस्ट है।" #+ " ".join(text.split()[0:3])
     data = {'text': text, 'source_language':source_language, 'target_language':target_language}
@@ -38,12 +41,14 @@ def process_nodes(nodes):
     translated_content = []
 
     for node in nodes:
-        print(f"Node type: {(node)}")
+        # print(f"Node type: {(node)}")
+        logger.info(f"Node type: {(node)}")
         if isinstance(node, LatexCommentNode):
             # Handle LaTeX comments
             translated_content.append(f"%{node.comment}")
         elif isinstance(node, LatexMacroNode):
-            print(f"Node LatexMacroNode type:|{(node)}|")
+            # print(f"Node LatexMacroNode type:|{(node)}|")
+            logger.info(f"Node LatexMacroNode type:|{(node)}|")
             # print(f"Node Verbatim type: {(node.latex_verbatim())}")
             if node.macroname == "textbf" or node.macroname == "textit" or node.macroname == "texttt" or node.macroname == "title" or node.macroname == "author":
                 for arg in node.nodeargd.argnlist:
@@ -95,6 +100,6 @@ def translate_latex_file(input_file, output_file):
         outfile.write("\n".join(translated_content))
 
 # Usage
-input_latex_file = 'test1.tex'
-output_latex_file = 'output_translated.tex'
+input_latex_file = sys.argv[1]
+output_latex_file = sys.argv[2]
 translate_latex_file(input_latex_file, output_latex_file)
