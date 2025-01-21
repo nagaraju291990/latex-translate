@@ -11,7 +11,7 @@ def setup_logger(log_filename):
     # Set up logging configuration
     logging.basicConfig(
         filename=log_filename,
-        filemode='w',
+        filemode='w+',
         format='%(asctime)s %(levelname)s: %(lineno)d, %(funcName)s %(message)s',
         level=logging.INFO
     )

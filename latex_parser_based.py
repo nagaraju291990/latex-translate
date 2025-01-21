@@ -21,6 +21,7 @@ def call_mt(text, source_language='eng', target_language='hin'):
     r = requests.post(url, headers=headers, json=data)
     output = json.loads(r.text)['data']
     output = re.sub(r'</p>'	, '', output)
+    output = "\\dev " + output
     return output
 def call_mt2(text, src="en", dest="hi"):
     """
@@ -50,6 +51,18 @@ def process_nodes(nodes):
             # print(f"Node LatexMacroNode type:|{(node)}|")
             logger.info(f"Node LatexMacroNode type:|{(node)}|")
             # print(f"Node Verbatim type: {(node.latex_verbatim())}")
+            modified_nodes = []
+
+            if node.macroname == "title":
+                new_node = LatexCharsNode(chars="\\usepackage[T1]{fontenc}\n")
+                translated_content.append(new_node.chars.strip())
+                new_node = LatexCharsNode(chars="\\usepackage{fontspec}\n")
+                translated_content.append(new_node.chars.strip())
+                new_node = LatexCharsNode(chars="\\newfontfamily{\\dev}[Script=Devanagari]{Lohit-Devanagari}\n")
+                # modified_nodes.append(new_node)
+                translated_content.append(new_node.chars.strip())
+            # modified_nodes.append(node)
+            # translated_content.append(modified_nodes.latex_verbatim().strip())
             if node.macroname == "textbf" or node.macroname == "textit" or node.macroname == "texttt" or node.macroname == "title" or node.macroname == "author":
                 for arg in node.nodeargd.argnlist:
                     if isinstance(arg, LatexGroupNode):
