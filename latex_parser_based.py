@@ -21,7 +21,7 @@ def call_mt(text, source_language='eng', target_language='hin'):
     r = requests.post(url, headers=headers, json=data)
     output = json.loads(r.text)['data']
     output = re.sub(r'</p>'	, '', output)
-    output = "\\dev " + output
+    output = "\\dev " + output + "\n"
     return output
 def call_mt2(text, src="en", dest="hi"):
     """
@@ -46,7 +46,7 @@ def process_nodes(nodes):
         logger.info(f"Node type: {(node)}")
         if isinstance(node, LatexCommentNode):
             # Handle LaTeX comments
-            translated_content.append(f"%{node.comment}")
+            translated_content.append(f"%{node.comment}\n")
         elif isinstance(node, LatexMacroNode):
             # print(f"Node LatexMacroNode type:|{(node)}|")
             logger.info(f"Node LatexMacroNode type:|{(node)}|")
