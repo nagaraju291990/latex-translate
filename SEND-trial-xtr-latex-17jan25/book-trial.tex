@@ -1,0 +1,213 @@
+\documentclass[a4paper,11pt,openany,twoside]{book}
+    % \documentclass[a4paper,11pt,openany]{book}
+
+% \usepackage{lipsum}
+% \setstocksize{11in}{8.5in}
+% \setpagecc{55.25pc}{38pc}{*}
+% \setpagecc{55.25pc}{38pc}{*}
+
+% 
+%   % PAGE LAYOUT
+% \setstocksize{11in}{8.5in}
+% \settrimmedsize{55.25pc}{38pc}{*}
+% \settrims{0in}{0in}
+% \settypeblocksize{44pc}{28pc}{*}
+% \setlrmargins{*}{*}{*}
+% \setulmargins{*}{*}{*}
+% \checkandfixthelayout
+
+\usepackage{graphicx}
+     % \usepackage{wrapfig}
+     % \include{graphicx}
+     % \usepackage{pdfpages}     % For including parts of pdfpages - Ex. figures as pdf
+
+% ----------- Fonts --------------
+     % \usepackage[Goudy]    % Fonts
+     % \setmainlanguage{english}
+\usepackage{fontspec}
+                   % \fontfamily{GoudyOldStyle}    % Family not known
+%4 \setmainfont[
+%4    BoldFont={GOUDOSB_1.TTF},
+%4    ItalicFont={GOUDOSI_1.TTF}
+%4  ]{GOUDOS_1.TTF}
+
+% \newfontfamily{\tam}[Script=Tamil]{Lohit-Tamil}
+% \newfontfamily{\tel}[Script=Telugu]{Lohit-Telugu}
+% \newfontfamily{\kan}[Script=Kannada]{Lohit-Kannada}
+% \newfontfamily{\guja}[Script=Gujarati]{Lohit-Gujarati}
+% \newfontfamily{\ben}[Script=Bengali]{Lohit-Bengali}
+% \newfontfamily{\dev}[Script=Devanagari]{Lohit-Devanagari}
+% \newfontfamily{\mal}[Script=Malayalam]{Lohit-Malayalam}
+
+
+%------- Page heading related alternative packages -----------
+  % \usepackage{titlesec}
+  % \usepackage{headings}
+
+\renewcommand{\baselinestretch}{1.05}
+\pagestyle{myheadings}
+% \markright{John Smith\hfill On page styles\hfill}    % Example
+% \pagestyle{fancy}
+% \fancyhead{}
+% \fancyfoot{}
+%% \fancyhead[LE]{\textbf{\thepage}  {\color{MyGrey}$\: \blacktriangleright \:$}  \nouppercase{\leftmark}}
+%% \fancyhead[RO]{\nouppercase{\rightmark}  {\color{MyGrey}$\: \blacktriangleleft \:$}  \textbf{\thepage}}
+%%   \setlength{\headheight}{20pt}
+
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+% TESTING--> \renewcommand{\sectionmark}[1]{\markright{\secname\ \thesection.\ #1}{}}
+%
+% \renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{\sectioname\ \thesection.\ #1 }}
+% \renewcommand{\chaptermark}[1]{ \markboth{#1}{} }
+% \renewcommand{\sectionmark}[1]{ \markright{#1}{} }
+
+%------- Index related -----------
+\usepackage{index}
+  % \input{decl.tex}             % sutra
+\input{decl-no-sutra.tex}    % sutra prime
+
+%---------- Page size, paper size ---------
+% \pdfpagewidth=\paperwidth
+% \pdfpageheight=\paperheight
+\textwidth 4.80in    % size8 -- Achieves the desired print size = 4.8" x 7,1"
+                     % (Side margins of 0.6in and top-down margin of 1.5in)
+\textheight 7.1in    % size8 -- Achieves the desired print size = 4.8" x 7,1"
+% Paper size = 6.0" x 8.5";   print size = 4.5" x 7";     size6  Leave margins 0.75" on all sides
+% Paper size = 6.0" x 8.5";   print size = 4.5" x 7,3/8"; size7  Leave margins 0.75" on all sides
+
+% \footheight 0.75in     %% Keeping this line creates error. '0.75in' appears on the first page first line.
+\headheight 10pt
+\topmargin 1in
+\oddsidemargin 0.815in
+\evensidemargin 0.735in
+% \headsep 0.25in 
+\topskip 0cm
+% \footskip 0cm
+
+\thispagestyle{empty}
+
+\makeindex
+\newindex{ppl}{adx}{and}{People Index}
+
+%4 \input{r00-0b-cover.tex}
+
+
+%=============================
+%=============================
+\begin{document}
+
+%----------------------
+\pagenumbering{roman}     % Auto sets pagenumber to 1, prints in roman as i
+
+%4 \input{r00-0a-pre-cover.tex}
+%4 \input{r00-1-blank.tex}
+
+%----------------------
+% \maketitle      % Make title page. Page number it gets internally is 'i' automatically, whereas it should be 'iii'
+\thispagestyle{empty}
+
+\clearpage
+
+%----------------------
+%4 \input{r00-0c-copyright.tex}
+
+%----------------------
+\setcounter{page}{5}      % Make it page number 'v', because pre-cover page is 'i'.
+% \chapter*{}
+\markboth{}{}
+\thispagestyle{empty}
+
+%----------------------
+%4 \input{r00-0d-dedicate.tex}
+%4 \input{r00-1-blank.tex}
+
+%----------------------
+%4 \input{r00-a1-preface.tex}
+%4 \input{r00-a2-acknowledge.tex}
+\clearpage
+
+%----------------------
+% \input{r00-1-blank.tex}    % Set to odd-even correctly.  Check manually.
+\markboth{Contents in Brief}{Contents in Brief}
+\thispagestyle{empty}
+{\small
+%4    \input{r00-b-toc-short-COMPACT.tex}
+    % \input{r00-b-toc-short-GEN.tex}    % Keep either this file with '..GEN..' or with '..COMPACT..'
+}
+\clearpage
+
+%----------------------
+% \input{r00-1-blank.tex}    % Set to odd-even correctly.  Check manually.
+\addcontentsline{toc}{chapter}{Contents}
+\markboth{Contents}{Contents}
+{\small
+\thispagestyle{empty}
+\tableofcontents
+}
+\clearpage
+
+% \listoffigures
+
+
+%===========================================================
+% \input{r00-1-blank.tex}    % Set to odd-even correctly.  Check manually in Arabic page number '1'
+\pagenumbering{arabic}
+
+\addtocontents{toc}{
+   \vspace{4mm}
+}
+
+%======================== DIVISION-PRE ===============
+%4 \input{ra0-edu-n-institutes.tex}
+
+%======================== DIVISION ===============
+% \input{r00-1-blank.tex}   % Set to odd-even page correctly. Check manually.
+\chapter*{}
+\markboth{}{}
+\thispagestyle{empty}
+
+\begin{center}
+   \vspace{1mm}
+	{\Huge\bf A. Situation on the Ground \\
+	~\\-- IIT(BHU)}
+\end{center}
+
+\addtocontents{toc}{
+\vspace{8mm}
+{\Large\it ~~~~~~~~~~~~~A. Situation on the Ground -- IIT(BHU)}
+\vspace{2mm}
+    % \begin{center}
+    %      {\large\it A. Situation on the Ground}
+    % \end{center}
+}
+
+% \input{ra0-toc.tex}
+%4 \input{r00-1-blank.tex}
+%----------- Division page ends ------------
+
+\input{ra1-setting-stage.tex}
+%4 \input{ra2-glimpses-issues.tex}
+
+%======================================================
+%  Deleted inclusion of tex files for other chapters 
+%======================================================
+
+%4 \input{rg9a-glossary.tex}
+%4 \input{rg9b-refs.tex}
+% \clearpage
+
+%======================== DIVISION-LIKE - Index to begin odd page ===============
+% \input{r00-1-blank.tex} % Set to odd-even page correctly. Check manually.
+
+%4 \input{rg9c-index.tex}    % Generates People Index and Subject Index 
+                          % (from book-experiment.and file and  book-experiment.ind files created by latex)
+
+% \addtocontents{toc}{
+% \vspace{4mm}
+% {\it (A `**' before a section or chapter heading means that it is yet to be written/completed.)}
+% \vspace{2mm}
+% }
+
+
+\end{document}

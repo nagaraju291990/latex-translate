@@ -1,0 +1,10 @@
+\contentsline {chapter}{Contents}{v}{}%
+ \vspace {4mm} 
+ \vspace {8mm} {\Large \it \nobreakspace {}\nobreakspace {}\nobreakspace {}\nobreakspace {}\nobreakspace {}\nobreakspace {}\nobreakspace {}\nobreakspace {}\nobreakspace {}\nobreakspace {}\nobreakspace {}\nobreakspace {}\nobreakspace {}A. Situation on the Ground -- IIT(BHU)} \vspace {2mm} 
+\contentsline {chapter}{\numberline {1}Stage Gets Set}{2}{}%
+\contentsline {section}{\numberline {1.1}Things Move Invisibly}{2}{}%
+\contentsline {section}{\numberline {1.2}BHU -- University with a Grand Vision}{4}{}%
+\contentsline {section}{\numberline {1.3}Consultations}{6}{}%
+\contentsline {section}{\numberline {1.4}Interaction with Search Committee}{11}{}%
+\contentsline {section}{\numberline {1.5}My First Visit}{14}{}%
+\contentsline {section}{\numberline {1.6}General Approach}{16}{}%
